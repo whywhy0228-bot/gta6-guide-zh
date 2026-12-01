@@ -2,7 +2,7 @@
    優先級：S 必做（唯一機會／大幅影響戰鬥力）、A 推薦、B 有時間先做、C 可以跳 */
 window.WEAPONS = [
 {
-  id:"swamp-bait-akulus", name:"沼澤誘餌阿庫魯斯左輪", en:"Swamp Bait Akulus",
+  id:"swamp-bait-akulus", name:"沼澤誘餌阿克勒斯", en:"Swamp Bait Akulus",
   cls:"左輪手槍", ammo:"左輪彈", ch:"第一章", pri:"A", miss:false, icon:"🔫",
   where:"佩利肯谷沼澤，獵人小屋（有鱷魚屍體嗰兩間）",
   trigger:"冇任務要求，隨時去得。搭船入沼澤最穩。",
@@ -42,12 +42,12 @@ window.WEAPONS = [
     "沿木棧道返第一間小屋，牆上鍵盤輸入 0212 開門，槍喺入面。"
   ],
   why:"第一章火力最猛嘅衝鋒槍之一，射速快、彈匣大，打幫派據點好用。解謎全部係固定碼，唔會隨機。",
-  alt:"如果你唔想解謎，直接用「拉波利亞內格拉 KZ-59」都夠打。",
+  alt:"如果你唔想解謎，直接用「KZ-59（帕爾默漁業倉庫）」都夠打。",
   note:"順序錯咗開唔到門，一定要由電箱開始做。"
 },
 {
-  id:"kingfisher-w22", name:"翠鳥幫 W-22", en:"Kingfisher W-22",
-  cls:"消音小型獵槍", ammo:"霰彈", ch:"第一章", pri:"B", miss:false, icon:"🔭",
+  id:"kingfisher-w22", name:"獵魚王 W-22", en:"Kingfisher W-22",
+  cls:"狙擊槍", ammo:"霰彈", ch:"第一章", pri:"B", miss:false, icon:"🔭",
   where:"濕人灣，釣魚小屋據點（漢姆萊特西南沼澤）",
   trigger:"唐尼打電話之後正式解鎖，但唔等電話直接去都開得。",
   how:[
@@ -56,10 +56,10 @@ window.WEAPONS = [
     "槍喺屋內槍箱，開箱即拎。"
   ],
   why:"有消音，夜晚清據點唔會咁快引警察。不過彈藥係霰彈，遠距離蝕底。",
-  alt:"要消音手槍嘅話，「刺客尼珀 .38」更實用，子彈平。"
+  alt:"要消音手槍嘅話，「刺客尼帕 .38」更實用，子彈平。"
 },
 {
-  id:"kingfisher-laird350", name:"翠鳥幫賴爾德 350", en:"Kingfisher Laird 350",
+  id:"kingfisher-laird350", name:"獵魚王賴爾德 350", en:"Kingfisher Laird 350",
   cls:"狙擊步槍", ammo:"狙擊彈", ch:"第一章", pri:"A", miss:false, icon:"🦅",
   where:"腹灣沼澤，海牛汽車旅館（漢姆萊特西南）",
   trigger:"有攻略話第二章先正式開放，但第一章已經去得。",
@@ -87,7 +87,7 @@ window.WEAPONS = [
   note:"有玩家燒車之後先記得，補唔返，只能讀舊存檔。"
 },
 {
-  id:"gun-nut-sms01", name:"槍迷 SMS-01", en:"Gun Nut SMS-01",
+  id:"gun-nut-sms01", name:"槍械迷 SMS-01", en:"Gun Nut SMS-01",
   cls:"高階狙擊步槍", ammo:"狙擊彈", ch:"第一章", pri:"A", miss:false, icon:"🔭",
   where:"蘭托礁島東南岸，沿海獨立屋",
   trigger:"冇任務要求，夜晚去最好。",
@@ -101,7 +101,7 @@ window.WEAPONS = [
   note:"開槍引警察，拎完即刻走，唔好逗留。"
 },
 {
-  id:"conspiracy-type9", name:"陰謀論者 Type 9＋H-AT 火箭筒", en:"Conspiracy Theorist Type 9",
+  id:"conspiracy-type9", name:"陰謀論者 9 型＋H-AT 火箭筒", en:"Conspiracy Theorist Type 9",
   cls:"衝鋒槍＋火箭筒", ammo:"衝鋒槍彈／火箭彈", ch:"第一章", pri:"B", miss:false, icon:"🚀",
   where:"巴爾塞羅，Griffin 射擊場西南邊廢車場",
   trigger:"完成「打造新生活」之後開得。",
@@ -114,8 +114,8 @@ window.WEAPONS = [
   alt:"火箭彈補給少，唔好當主力。"
 },
 {
-  id:"komchat-12", name:"未拆封康姆沙特 12", en:"Unopened Komchat 12",
-  cls:"戰鬥霰彈槍", ammo:"霰彈", ch:"第一章", pri:"B", miss:false, icon:"🚪",
+  id:"komchat-12", name:"解封爆射神器 12", en:"Unopened Komchat 12",
+  cls:"霰彈槍", ammo:"霰彈", ch:"第一章", pri:"B", miss:false, icon:"🚪",
   where:"蘭托礁島西北海岸，海邊獨立屋",
   trigger:"冇任務要求。",
   how:[
@@ -128,7 +128,7 @@ window.WEAPONS = [
   note:"間屋有防盜警報，開門就引警察。"
 },
 {
-  id:"assassin-nipper38", name:"刺客尼珀 .38", en:"Assassin Nipper .38",
+  id:"assassin-nipper38", name:"刺客尼帕 .38", en:"Assassin Nipper .38",
   cls:"消音手槍", ammo:".38 左輪彈", ch:"第一章", pri:"A", miss:false, icon:"🤫",
   where:"許可礁島群，東南端擱淺間諜船",
   trigger:"搭船出海就得，冇任務限制。",
@@ -138,11 +138,11 @@ window.WEAPONS = [
     "槍喺入面，自帶消音器。"
   ],
   why:"早期唯一穩定消音武器，偷車、清據點、做暗殺型任務最實用。",
-  alt:"翠鳥幫 W-22 都消音但係霰彈，遠近唔同用途。"
+  alt:"獵魚王 W-22 都消音但係霰彈，遠近唔同用途。"
 },
 {
-  id:"smuggler-gorss425", name:"走私販戈爾斯 425", en:"Smuggler Gorss 425",
-  cls:"短管霰彈槍", ammo:"霰彈", ch:"第一章", pri:"B", miss:false, icon:"🔫",
+  id:"smuggler-gorss425", name:"走私客金雀花 425", en:"Smuggler Gorss 425",
+  cls:"霰彈槍（短管）", ammo:"霰彈", ch:"第一章", pri:"B", miss:false, icon:"🔫",
   where:"許可礁島群，最北面小島沙灘",
   trigger:"冇任務要求。",
   how:[
@@ -154,7 +154,7 @@ window.WEAPONS = [
   alt:"同康姆沙特 12 二選一就夠。"
 },
 {
-  id:"drug-mule-kz59", name:"毒騾 KZ-59", en:"Drug Mule KZ-59",
+  id:"drug-mule-kz59", name:"運毒猛騾 KZ-59", en:"Drug Mule KZ-59",
   cls:"突擊步槍", ammo:"步槍彈", ch:"第一章", pri:"B", miss:false, icon:"🌊",
   where:"里克薩斯礁島北岸對開水域，沉沒快艇",
   trigger:"要潛水。幾時去都得。",
@@ -167,7 +167,7 @@ window.WEAPONS = [
   alt:"KZ-59 系列後面仲有幾把，唔急可以等。"
 },
 {
-  id:"turn-nipper38", name:"轉彎尼珀 .38", en:"Turn Nipper .38",
+  id:"turn-nipper38", name:"尼帕 .38（山貓礁）", en:"Turn Nipper .38",
   cls:"手槍", ammo:".38 左輪彈", ch:"第一章", pri:"C", miss:false, icon:"🪂",
   where:"山貓礁（Bobcat Key），卡普里以南",
   trigger:"冇任務要求。",
@@ -176,11 +176,11 @@ window.WEAPONS = [
     "射斷繩索令佢跌落地。",
     "行去殘骸度執槍。"
   ],
-  why:"純收藏，同一般尼珀 .38 分別唔大。想集齊先做。",
-  alt:"想要實用 .38 就用刺客尼珀。"
+  why:"純收藏，同一般尼帕 .38 分別唔大。想集齊先做。",
+  alt:"想要實用 .38 就用刺客尼帕。"
 },
 {
-  id:"shark-knife", name:"鯊魚刀", en:"Shark Knife",
+  id:"shark-knife", name:"鯊魚小刀", en:"Shark Knife",
   cls:"近戰刀", ammo:"—", ch:"任何章節", pri:"C", miss:false, icon:"🔪",
   where:"聖阿塔威海峽北面海床",
   trigger:"冇任務要求。",
@@ -192,8 +192,8 @@ window.WEAPONS = [
   alt:"冇必要專程去，順路先執。"
 },
 {
-  id:"lapolia-vfg1-gold", name:"拉波利亞內格拉 VF-G1（金色．消音）", en:"Lapolia Negra VF-G1 Gold",
-  cls:"消音步槍", ammo:"步槍彈", ch:"第一章", pri:"S", miss:false, icon:"✨",
+  id:"lapolia-vfg1-gold", name:"黑蛾幫 VF-G1（華森灣）", en:"Lapolia Negra VF-G1 Gold",
+  cls:"突擊步槍（消音）", ammo:"步槍彈", ch:"第一章", pri:"S", miss:false, icon:"✨",
   where:"馬里亞納郡，華森灣安全屋莊園（漢姆萊特以西）",
   trigger:"冇任務要求，第一章就去得。",
   how:[
@@ -204,11 +204,11 @@ window.WEAPONS = [
     "車庫旁邊仲有 H-AT 火箭筒同 Canis 越野車。"
   ],
   why:"第一章最強單件武器。自帶消音，火力又夠，做搶劫、清據點、救人全部通用。一個點位順便拎火箭筒同現金。",
-  alt:"同後面嘅拉波利亞內格拉 KZ-59 係同一系列，兩把都可以拎。",
+  alt:"同後面嘅KZ-59（帕爾默漁業倉庫） 係同一系列，兩把都可以拎。",
   note:"屋內有人，建議夜晚去、帶消音。"
 },
 {
-  id:"lapolia-kz59-gold", name:"拉波利亞內格拉 KZ-59（金色 AK）", en:"Lapolia Negra KZ-59 Gold",
+  id:"lapolia-kz59-gold", name:"KZ-59（帕爾默漁業倉庫）", en:"Lapolia Negra KZ-59 Gold",
   cls:"突擊步槍", ammo:"步槍彈", ch:"第一章", pri:"A", miss:false, icon:"✨",
   where:"山貓礁沙洲東南角，帕爾默漁業倉庫",
   trigger:"冇任務要求。守衛多，要有準備。",
@@ -222,7 +222,7 @@ window.WEAPONS = [
   note:"有攻略站報倉庫保險箱密碼 1886，只出現過一次，未做第二來源確認，去到以現場紙條為準。"
 },
 {
-  id:"malabonte-kz59", name:"馬拉邦特 KZ-59", en:"Malabonte KZ-59",
+  id:"malabonte-kz59", name:"馬拉邦他幫 KZ-59", en:"Malabonte KZ-59",
   cls:"突擊步槍", ammo:"步槍彈", ch:"第一章", pri:"A", miss:false, icon:"🏭",
   where:"漢姆萊特市中心，Nova 汽車廢車場（Sara 髮型屋同 Maximo 燒烤後面）",
   trigger:"冇任務要求。",
@@ -235,7 +235,7 @@ window.WEAPONS = [
   alt:"KZ-59 系列三把功能一樣，有一把就夠。"
 },
 {
-  id:"hunter-laird350", name:"獵人賴爾德 350（隨機事件）", en:"Hunter Laird 350",
+  id:"hunter-laird350", name:"獵人的賴爾德 350（隨機事件）", en:"Hunter Laird 350",
   cls:"狙擊步槍", ammo:"狙擊彈", ch:"第一章", pri:"B", miss:false, icon:"🩹",
   where:"大草澤一帶土路，漢姆萊特附近",
   trigger:"隨機事件，揸車慢行先會撞到。",
@@ -280,7 +280,7 @@ window.WEAPONS = [
   note:"多補幾槍會令獵物品質下降，寧願慢一秒瞄準。"
 },
 {
-  id:"cpd-moreland850", name:"CPD 莫蘭德 850", en:"CPD Moreland 850",
+  id:"cpd-moreland850", name:"卡普里警局莫蘭德 850", en:"CPD Moreland 850",
   cls:"霰彈槍", ammo:"霰彈", ch:"第二章", pri:"S", miss:true, icon:"🚔",
   where:"第二章秘密任務 Capri Cops（「喝杯咖啡」之後開）",
   trigger:"秘密任務，要喺故事推進到特定位置先出現。",
@@ -294,7 +294,7 @@ window.WEAPONS = [
   note:"有攻略站提醒任務流程好短，好易行過龍。"
 },
 {
-  id:"monty-1922", name:"蒙蒂的 1922 手槍", en:"Monty's 1922",
+  id:"monty-1922", name:"蒙特的 1922", en:"Monty's 1922",
   cls:"手槍", ammo:"手槍彈", ch:"第三章", pri:"S", miss:true, icon:"📷",
   where:"第三章「失落環節」（The Missing Link），華森灣肥美茉莉影相房",
   trigger:"搶劫販毒集團嘅準備任務之一，完成「公司資產」後開。",
@@ -310,7 +310,7 @@ window.WEAPONS = [
 },
 {
   id:"gil-kalinga50", name:"吉爾的卡林加 .50", en:"Gil's Kalinga .50",
-  cls:"重型手槍", ammo:".50 彈", ch:"第三章", pri:"S", miss:true, icon:"🔐",
+  cls:"手槍（.50）", ammo:".50 彈", ch:"第三章", pri:"S", miss:true, icon:"🔐",
   where:"第三章「安全詞」，孔雀莊園吉爾宅邸練習保險箱",
   trigger:"完成「公司資產」後，喺規劃室同妮可談話，再開走貨車。",
   how:[
@@ -324,8 +324,8 @@ window.WEAPONS = [
   note:"中途退出練習就冇，一定要一次過做完三個步驟。"
 },
 {
-  id:"francisco-lmg6", name:"法蘭西斯科的 LMG-6", en:"Francisco's LMG-6",
-  cls:"輕機槍", ammo:"機槍彈", ch:"第四章", pri:"S", miss:true, icon:"💥",
+  id:"francisco-lmg6", name:"法蘭西斯科的輕機槍 6", en:"Francisco's LMG-6",
+  cls:"機關槍", ammo:"機槍彈", ch:"第四章", pri:"S", miss:true, icon:"💥",
   where:"第四章「罪惡機場交鋒」，機場最後槍戰",
   trigger:"完成前面一連串機場準備任務後開。",
   how:[
@@ -338,16 +338,16 @@ window.WEAPONS = [
   note:"上車提示出現就即刻走，唔好貪執其他嘢。"
 },
 /* 買得到嘅金色版 */
-{ id:"buy-wcr1", name:"鋼鐵與橡木 WCR-1 左輪", en:"Iron & Oak WCR-1", cls:"左輪手槍", ammo:"左輪彈", ch:"第一章起", pri:"C", miss:false, icon:"🛒", where:"Stockyard 鋼鐵與橡木", price:"$1,260", trigger:"有錢就買得。", how:["去 Stockyard 嘅鋼鐵與橡木武器店。","喺櫃檯買金色版 WCR-1。"], why:"入門級金色左輪，外觀靚但性能同普通版分別唔大。", alt:"直接拎沼澤誘餌阿庫魯斯左輪，免費。" },
+{ id:"buy-wcr1", name:"鐵與橡木 WCR1", en:"Iron & Oak WCR-1", cls:"左輪手槍", ammo:"左輪彈", ch:"第一章起", pri:"C", miss:false, icon:"🛒", where:"Stockyard 鋼鐵與橡木", price:"$1,260", trigger:"有錢就買得。", how:["去 Stockyard 嘅鋼鐵與橡木武器店。","喺櫃檯買金色版 WCR-1。"], why:"入門級金色左輪，外觀靚但性能同普通版分別唔大。", alt:"直接拎沼澤誘餌阿克勒斯，免費。" },
 { id:"buy-es9", name:"沙塵暴 ES9 手槍", en:"Dust Devil ES9", cls:"手槍", ammo:"手槍彈", ch:"第一章起", pri:"C", miss:false, icon:"🛒", where:"漢姆萊特 Big Shots", price:"$1,470", trigger:"有錢就買得。", how:["去漢姆萊特 Big Shots。","買金色版 ES9。"], why:"純外觀升級，性能同普通 ES9 一樣。", alt:"想省錢就用起始手槍。" },
-{ id:"buy-moreland850", name:"守望者 Pro 莫蘭德 850 霰彈", en:"Watchman Pro Moreland 850", cls:"霰彈槍", ammo:"霰彈", ch:"第一章起", pri:"B", miss:false, icon:"🛒", where:"Belville 戰術用品店", price:"$1,470", trigger:"有錢就買得。", how:["去 Belville 戰術用品店。","買守望者 Pro 版本。"], why:"金色霰彈入門款，早期想要可靠近戰火力可以買。", alt:"霸道保齡球館有免費獨特版，肯跑就唔使買。" },
-{ id:"buy-w10", name:"發財 W-10 微型衝鋒槍", en:"Fortune W-10", cls:"微型衝鋒槍", ammo:"衝鋒槍彈", ch:"第一章起", pri:"C", miss:false, icon:"🛒", where:"Tequesta 槍械彈藥", price:"$1,557", trigger:"有錢就買得。", how:["去 Tequesta 槍械彈藥。","買 W-10。"], why:"車上掃射用，精度低。收藏價值大於實戰。", alt:"螃蟹屋 VF5 更實用。" },
-{ id:"buy-woodland", name:"木棲長射 霰彈", en:"Woodland Longshot", cls:"霰彈槍", ammo:"霰彈", ch:"第一章起", pri:"C", miss:false, icon:"🛒", where:"卡普里 Woodhatch", price:"$2,990", trigger:"有錢就買得。", how:["去卡普里 Woodhatch。","買長射版。"], why:"長管霰彈，射程好少少，但價錢唔平。", alt:"等免費獨特霰彈更抵。" },
-{ id:"buy-starspangled", name:"星條旗 556 卡賓", en:"Star-Spangled 556", cls:"卡賓槍", ammo:"步槍彈", ch:"第二章起", pri:"B", miss:false, icon:"🛒", where:"南區 Phil's", price:"$3,050", trigger:"有錢就買得。", how:["去南區 Phil's。","買 556 卡賓。"], why:"穩定步槍，性能對得起價錢，中期主力可用。", alt:"金色 VF-G1 免費而且更好。" },
-{ id:"buy-hind", name:"小古巴雌鹿 步槍", en:"Little Cuba Hind", cls:"突擊步槍", ammo:"步槍彈", ch:"第三章起", pri:"C", miss:false, icon:"🛒", where:"小古巴 Martez Empeños", price:"$3,570", trigger:"有錢就買得。", how:["去小古巴 Martez Empeños。","買雌鹿。"], why:"外觀特別，性能中規中矩。", alt:"馬拉邦特 KZ-59 免費。" },
-{ id:"buy-dq9", name:"耀眼 DQ-9 衝鋒槍", en:"Dazzle DQ-9", cls:"衝鋒槍", ammo:"衝鋒槍彈", ch:"第三章起", pri:"B", miss:false, icon:"🛒", where:"Stockyard 鋼鐵與橡木", price:"$3,680", trigger:"有錢就買得。", how:["去 Stockyard 鋼鐵與橡木。","買 DQ-9。"], why:"高階衝鋒槍，室內近戰快。價錢偏高。", alt:"洗溝球莫蘭德 850 更適合室內。" },
-{ id:"buy-mustang357", name:"鄉村搖滾 野馬 .357 左輪", en:"Country Rock Mustang .357", cls:"左輪手槍", ammo:".357 彈", ch:"第三章起", pri:"B", miss:false, icon:"🛒", where:"南區 Phil's", price:"$3,780", trigger:"有錢就買得。", how:["去南區 Phil's。","買野馬 .357。"], why:".357 口徑，單發傷害高，適合精準射擊。", alt:"吉爾卡林加 .50 免費但任務限定。" },
-{ id:"buy-firebreak", name:"防火帶 SM-69 狙擊", en:"Firebreak SM-69", cls:"狙擊步槍", ammo:"狙擊彈", ch:"第三章起", pri:"B", miss:false, icon:"🛒", where:"路莫斯郡 R. Willis Jr.", price:"$3,890", trigger:"有錢就買得。", how:["去路莫斯郡 R. Willis Jr.。","買防火帶 SM-69。"], why:"高階狙擊，長距離任務好用。", alt:"智殺 SM-69 免費，任務送。" },
-{ id:"buy-alphadrx", name:"流氓阿爾法 DRX 手槍", en:"Rogue Alpha DRX", cls:"手槍", ammo:"手槍彈", ch:"第三章起", pri:"C", miss:false, icon:"🛒", where:"罪惡市中心 Quickscope", price:"$4,410", trigger:"有錢就買得。", how:["去罪惡市中心 Quickscope。","買 Alpha DRX。"], why:"高價手槍，性能提升有限，主要係收藏。", alt:"把手槍錢留返買車更好。" },
-{ id:"buy-nightpower", name:"夜動力 AZ1200 半自動霰彈", en:"Night Power AZ1200", cls:"半自動霰彈", ammo:"霰彈", ch:"第三章起", pri:"B", miss:false, icon:"🛒", where:"巴爾塞羅 Black Eagle", price:"$4,830", trigger:"有錢就買得。", how:["去巴爾塞羅 Black Eagle。","買 AZ1200。"], why:"半自動霰彈，連射快，室內清場強。全頁最貴一把。", alt:"想要就買，唔急可以等第四章金庫有錢先。" }
+{ id:"buy-moreland850", name:"守望者專業莫蘭德 850", en:"Watchman Pro Moreland 850", cls:"霰彈槍", ammo:"霰彈", ch:"第一章起", pri:"B", miss:false, icon:"🛒", where:"Belville 戰術用品店", price:"$1,470", trigger:"有錢就買得。", how:["去 Belville 戰術用品店。","買守望者 Pro 版本。"], why:"金色霰彈入門款，早期想要可靠近戰火力可以買。", alt:"霸道保齡球館有免費獨特版，肯跑就唔使買。" },
+{ id:"buy-w10", name:"搖錢樹 W-10", en:"Fortune W-10", cls:"微型衝鋒槍", ammo:"衝鋒槍彈", ch:"第一章起", pri:"C", miss:false, icon:"🛒", where:"Tequesta 槍械彈藥", price:"$1,557", trigger:"有錢就買得。", how:["去 Tequesta 槍械彈藥。","買 W-10。"], why:"車上掃射用，精度低。收藏價值大於實戰。", alt:"螃蟹屋 VF5 更實用。" },
+{ id:"buy-woodland", name:"伍德哈奇長程霰彈槍", en:"Woodland Longshot", cls:"霰彈槍", ammo:"霰彈", ch:"第一章起", pri:"C", miss:false, icon:"🛒", where:"卡普里 Woodhatch", price:"$2,990", trigger:"有錢就買得。", how:["去卡普里 Woodhatch。","買長射版。"], why:"長管霰彈，射程好少少，但價錢唔平。", alt:"等免費獨特霰彈更抵。" },
+{ id:"buy-starspangled", name:"星條 556", en:"Star-Spangled 556", cls:"卡賓槍", ammo:"步槍彈", ch:"第二章起", pri:"B", miss:false, icon:"🛒", where:"南區 Phil's", price:"$3,050", trigger:"有錢就買得。", how:["去南區 Phil's。","買 556 卡賓。"], why:"穩定步槍，性能對得起價錢，中期主力可用。", alt:"金色 VF-G1 免費而且更好。" },
+{ id:"buy-hind", name:"小古巴雌鹿 步槍", en:"Little Cuba Hind", cls:"突擊步槍", ammo:"步槍彈", ch:"第三章起", pri:"C", miss:false, icon:"🛒", where:"小古巴 Martez Empeños", price:"$3,570", trigger:"有錢就買得。", how:["去小古巴 Martez Empeños。","買雌鹿。"], why:"外觀特別，性能中規中矩。", alt:"馬拉邦他幫 KZ-59 免費。" },
+{ id:"buy-dq9", name:"炫目 DW-9", en:"Dazzle DQ-9", cls:"衝鋒槍", ammo:"衝鋒槍彈", ch:"第三章起", pri:"B", miss:false, icon:"🛒", where:"Stockyard 鋼鐵與橡木", price:"$3,680", trigger:"有錢就買得。", how:["去 Stockyard 鋼鐵與橡木。","買 DQ-9。"], why:"高階衝鋒槍，室內近戰快。價錢偏高。", alt:"洗溝球莫蘭德 850 更適合室內。" },
+{ id:"buy-mustang357", name:"鄉村酒吧野馬 .357", en:"Country Rock Mustang .357", cls:"左輪手槍", ammo:".357 彈", ch:"第三章起", pri:"B", miss:false, icon:"🛒", where:"南區 Phil's", price:"$3,780", trigger:"有錢就買得。", how:["去南區 Phil's。","買野馬 .357。"], why:".357 口徑，單發傷害高，適合精準射擊。", alt:"吉爾卡林加 .50 免費但任務限定。" },
+{ id:"buy-firebreak", name:"阻火 SM-69", en:"Firebreak SM-69", cls:"狙擊步槍", ammo:"狙擊彈", ch:"第三章起", pri:"B", miss:false, icon:"🛒", where:"路莫斯郡 R. Willis Jr.", price:"$3,890", trigger:"有錢就買得。", how:["去路莫斯郡 R. Willis Jr.。","買防火帶 SM-69。"], why:"高階狙擊，長距離任務好用。", alt:"智殺 SM-69 免費，任務送。" },
+{ id:"buy-alphadrx", name:"惡棍阿爾法 DRX", en:"Rogue Alpha DRX", cls:"手槍", ammo:"手槍彈", ch:"第三章起", pri:"C", miss:false, icon:"🛒", where:"罪惡市中心 Quickscope", price:"$4,410", trigger:"有錢就買得。", how:["去罪惡市中心 Quickscope。","買 Alpha DRX。"], why:"高價手槍，性能提升有限，主要係收藏。", alt:"把手槍錢留返買車更好。" },
+{ id:"buy-nightpower", name:"夜力 AZ1200", en:"Night Power AZ1200", cls:"半自動霰彈", ammo:"霰彈", ch:"第三章起", pri:"B", miss:false, icon:"🛒", where:"巴爾塞羅 Black Eagle", price:"$4,830", trigger:"有錢就買得。", how:["去巴爾塞羅 Black Eagle。","買 AZ1200。"], why:"半自動霰彈，連射快，室內清場強。全頁最貴一把。", alt:"想要就買，唔急可以等第四章金庫有錢先。" }
 ];

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>金色武器圖鑑｜GTA 6 懶人包</title>
 <meta name="theme-color" content="#0b0d13">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -49,8 +49,8 @@
 <div id="list"></div>
 
 <div class="card warn">
-  <b>數字要點：</b>全遊戲獨特武器 130 種變體，目前只有 44 把有確認位置。本頁逐把寫出已核實嘅 24 把世界／任務武器，加 12 把買得到嘅金色版。
-  攻略站位置有分歧嘅，例如兩把「拉波利亞內格拉」，我寫明兩個都清；密碼只出現過一次嘅，我標明未做第二來源確認。
+  <b>資料來源同限制：</b>全遊戲獨特變體 130 種，本頁逐把寫出已核實嘅 24 把世界／任務武器，加 12 把買得到嘅金色版，名同類型跟 EtalonGame 繁中武器目錄對過。
+  攻略站位置有分歧嘅地方（例如帕爾默漁業倉庫嗰把 KZ-59 同華森灣 VF-G1），我寫明兩個都清；密碼只出現過一次嘅，我標明未做第二來源確認。
 </div>
 
 <footer>金色武器圖鑑．資料更新 2026-12-01</footer>
@@ -65,7 +65,7 @@
   <a href="vehicles.html"><span class="ic">▣</span>載具</a>
 </nav>
 
-<script src="data/weapons.js"></script>
+<script src="data/weapons.js?v=2"></script>
 <script>
 (function(){
   var list = window.WEAPONS.slice().sort(function(a,b){return "SABC".indexOf(a.pri)-"SABC".indexOf(b.pri);});
@@ -80,6 +80,6 @@
   }).join("");
 })();
 </script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
