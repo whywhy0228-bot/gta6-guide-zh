@@ -89,6 +89,8 @@ function renderDetail(){
     return;
   }
   document.title = d.name + '｜GTA 6 懶人包';
+  const chMap = {"第一章":"ch1.html","第二章":"ch2.html","第三章":"ch3.html","第四章":"ch4.html","第五章":"ch5.html"};
+  const chHref = chMap[Object.keys(chMap).find(k=>String(d.ch).includes(k))] || "ch1.html";
   const priName = {S:"必做",A:"推薦",B:"有時間先做",C:"可以跳"}[d.pri] || "";
   const rows = [
     ["章節", d.ch],
@@ -117,7 +119,7 @@ function renderDetail(){
       <p class="small" style="margin:6px 0 0">
         <a href="${isW?'weapons.html':'vehicles.html'}">← 返${isW?'金色武器圖鑑':'載具攻略'}</a>
         · <a href="${isW?'missables.html':'money.html'}">${isW?'易漏死線':'賺錢路線'}</a>
-        · <a href="${isW?'ch1.html':'ch1.html'}">第一章攻略</a></p></div>`;
+        · <a href="${chHref}">${String(d.ch).split('．')[0]}攻略</a></p></div>`;
 }
 renderDetail();
 refresh();
