@@ -48,6 +48,13 @@
   <p>你玩到邊，就由邊度開始。每章先睇「死線前必拎」，撳入去先睇逐關攻略同圖。</p>
 </div>
 
+<a class="curlink" href="progress.html" id="curlink" style="display:block;text-decoration:none;color:var(--txt);background:linear-gradient(135deg,#2a1020,#161222);border:1px solid #5a2340;border-radius:16px;padding:14px;margin:14px 0 4px">
+  <div style="font-size:11.5px;color:#ff9ec4;font-weight:800;letter-spacing:.06em">你而家喺</div>
+  <div id="curline" style="font-size:18px;font-weight:900;margin:4px 0 6px">設定你嘅進度 →</div>
+  <div id="curbar" style="height:8px;background:#1b2430;border-radius:99px;overflow:hidden"><i id="curfill" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#ff3d81,#ff9ec4)"></i></div>
+  <div id="curpct" style="font-size:11.5px;color:var(--dim2);margin-top:6px">撳入去勾任務，記住你玩到邊</div>
+</a>
+
 <a class="alertbar" href="missables.html">
   <span class="ic2">⚠</span>
   <span><b>你漏嘢未？</b>34 件過咗就冇嘅嘢，分好「必做／推薦／隨意」，逐件寫明邊度拎、錯過有冇補救。<span class="go">開清單 →</span></span>
@@ -123,6 +130,7 @@
   <a class="q" href="weapons.html"><b>✦ 金色武器</b><span>36 把，撳入去睇位置同值唔值</span></a>
   <a class="q" href="vehicles.html"><b>▣ 稀有載具</b><span>14 架，報酬同死線</span></a>
   <a class="q" href="missables.html"><b>⚠ 易漏清單</b><span>四個不可回頭點</span></a>
+  <a class="q" href="progress.html"><b>◐ 進度</b><span>我玩到邊，勾任務</span></a>
   <a class="q" href="person.html"><b>人物</b><span>邊個係邊個，做咩任務</span></a>
   <a class="q" href="money.html"><b>$ 賺錢路線</b><span>邊章賺得最多</span></a>
 </div>
@@ -148,5 +156,20 @@
 <script src="data/places.js?v=2"></script>
 <script src="data/people.js?v=2"></script>
 <script src="autolink.js?v=1"></script>
+<script src="data/missions.js?v=1"></script>
+<script src="progress.js?v=1"></script>
+<script>
+(function(){
+  var ms=window.MISSIONS||[], g=window.GP; if(!g) return;
+  var done=g.done(), cur=g.get().cur, pct=g.pct();
+  var inCh=ms.filter(function(m){return m.ch===g.cur();});
+  var next=inCh.filter(function(m){return done.indexOf(m.id)<0;})[0];
+  var el=document.getElementById('curline');
+  if(!g.get().done && !g.get().cur){ el.textContent='設定你嘅進度 →'; return; }
+  el.textContent='第 '+g.cur()+' 章'+(next?'：'+next.name.replace(/^[SABC]\s*/,''):'');
+  document.getElementById('curfill').style.width=pct+'%';
+  document.getElementById('curpct').textContent='全站進度 '+done.length+'/'+ms.length+'（'+pct+'%）';
+})();
+</script>
 </body>
 </html>
