@@ -123,3 +123,18 @@ function renderDetail(){
 }
 renderDetail();
 refresh();
+
+/* 由易漏頁跳入：自動展開對應任務卡 */
+(function(){
+  function openHash(){
+    if(!location.hash) return;
+    var el=document.getElementById(location.hash.slice(1));
+    if(!el) return;
+    if(el.tagName==='DETAILS'){ el.open=true; }
+    var p=el.closest('details');
+    if(p) p.open=true;
+    setTimeout(function(){ el.scrollIntoView({block:'center',behavior:'smooth'}); },60);
+  }
+  openHash();
+  window.addEventListener('hashchange',openHash);
+})();
