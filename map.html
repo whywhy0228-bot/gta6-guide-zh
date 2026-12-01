@@ -199,6 +199,12 @@ function render(){
     grp.setAttribute('class','cl');
     grp.setAttribute('transform',`translate(${a[0]},${a[1]})`);
 
+    const hit = document.createElementNS(SVGNS,'circle');
+    hit.setAttribute('r', String(r+16));
+    hit.setAttribute('fill', 'rgba(0,0,0,0)');
+    hit.setAttribute('pointer-events', 'all');
+    grp.appendChild(hit);
+
     const halo = document.createElementNS(SVGNS,'circle');
     halo.setAttribute('r', String(r+6));
     halo.setAttribute('fill', hasS ? 'rgba(255,90,82,.20)' : 'rgba(255,255,255,.05)');
