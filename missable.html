@@ -106,6 +106,16 @@ function render(){
     else if(/槍|步槍|手槍|輕機槍|霰彈|狙擊|刀/.test(n)){u='https://gtabase.com/gta-6/weapons';t='GTABase 武器實機位置圖';}
     else {u='https://kingy.wiki/games/gta6/missables';t='kingy.wiki 易漏物品實機圖';}
     return `<a class="dlink" target="_blank" rel="noopener" href="${u}">${t} →</a>`;})()}
+  ${(()=>{
+    const MAP={'donnie-38':'donnie-hawk-laird38','monty-1922':'monty-1922','jill-kalinga':'gil-kalinga50',
+      'francisco-lmg':'francisco-lmg6','capri-moreland':'cpd-moreland850','vanessa-growler':'vanessa-growler'};
+    const wid=MAP[it.id];
+    if(!wid) return '';
+    const w=(window.WEAPONS||[]).find(x=>x.id===wid), v=(window.VEHICLES||[]).find(x=>x.id===wid);
+    const o=w||v; if(!o||!o.img) return '';
+    const href=w?('weapon.html?id='+w.id):('vehicle.html?id='+v.id);
+    return `<a href="${href}" class="relimg"><img src="img/${o.img}" alt="${o.name}" loading="lazy"><span>實機圖 →</span></a>`;})()}
+
   ${it.missionId ? `<a class="dlink" href="ch${it.ch}.html#${it.missionId}">任務攻略：「${it.mission}」 →</a>`
     : (it.mission ? `<a class="dlink" href="ch${it.ch}.html">第 ${it.ch} 章攻略 →</a>` : '')}
 
