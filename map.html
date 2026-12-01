@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css?v=8">
 <style>
 .mapbox{position:relative;margin:10px 0 18px;border-radius:18px;overflow:hidden;border:1px solid var(--line);
-  background:#07131c;touch-action:none;height:64vh;min-height:420px}
+  background:#07131c;touch-action:none;height:min(64vh,calc(100vh - 300px));min-height:360px}
 #stage{position:absolute;inset:0;transform-origin:0 0}
 #stage svg{display:block;width:100%;height:auto}
 .toolbar{position:absolute;right:10px;bottom:12px;display:flex;flex-direction:column;gap:8px;z-index:5}
@@ -218,6 +218,7 @@ function render(){
     l.textContent = zone;
     grp.appendChild(l);
 
+    grp.dataset.zone = zone;
     grp.addEventListener('click', e => { e.stopPropagation(); openSheet(zone, list); });
     gEl.appendChild(grp);
   });
@@ -258,8 +259,11 @@ function fit(){
   ty = (box.clientHeight - H*s) / 2;
   apply();
 }
+let down = null;
 box.addEventListener('pointerdown', e => {
-  if (e.target.closest('.cl') || e.target.closest('.toolbar')) return;
+  const cl = e.target.closest && e.target.closest('.cl');
+  down = {x:e.clientX, y:e.clientY, zone: cl ? cl.dataset.zone : null};
+  if (cl || (e.target.closest && e.target.closest('.toolbar'))) return;
   start = {x:e.clientX, y:e.clientY, tx:tx, ty:ty};
   box.setPointerCapture(e.pointerId);
 });
@@ -269,7 +273,15 @@ box.addEventListener('pointermove', e => {
   ty = start.ty + (e.clientY - start.y);
   clamp(); apply();
 });
-box.addEventListener('pointerup', () => start = null);
+box.addEventListener('pointerup', e => {
+  const moved = down ? Math.hypot(e.clientX - down.x, e.clientY - down.y) : 99;
+  if (down && down.zone && moved < 14){
+    const zone = down.zone;
+    const list = items.filter(visible).filter(i => i.zone === zone);
+    if (list.length) openSheet(zone, list);
+  }
+  start = null; down = null;
+});
 box.addEventListener('pointercancel', () => start = null);
 box.addEventListener('touchstart', e => {
   if (e.touches.length === 2){
