@@ -181,7 +181,10 @@ function zoom(f){
 document.getElementById('zin').onclick = () => zoom(0.75);
 document.getElementById('zout').onclick = () => zoom(1.33);
 let drag = null;
-svg.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY, vb:{...vb}}; svg.setPointerCapture(e.pointerId); });
+svg.addEventListener('pointerdown', e => {
+  if (e.target.closest('.pin')) return;           // 撳釘唔當拖動
+  drag = {x:e.clientX, y:e.clientY, vb:{...vb}}; svg.setPointerCapture(e.pointerId);
+});
 svg.addEventListener('pointermove', e => {
   if(!drag) return;
   const k = vb.w / svg.clientWidth;
@@ -189,7 +192,7 @@ svg.addEventListener('pointermove', e => {
   vb.y = drag.vb.y - (e.clientY-drag.y)*k;
   applyVB();
 });
-svg.addEventListener('pointerup', () => drag = null);
+svg.addEventListener('pointerup', () => { drag = null; });
 svg.addEventListener('pointercancel', () => drag = null);
 </script>
 </body>
