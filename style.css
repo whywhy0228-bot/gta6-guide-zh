@@ -86,4 +86,46 @@ details[open] summary::after{content:"－"}
 .weap .loc{font-size:14px;color:var(--dim)}
 .weap .how{font-size:14.5px;color:var(--txt);margin-top:6px}
 footer{color:var(--dim2);font-size:12.5px;text-align:center;padding:30px 16px 10px;line-height:1.7}
+
+/* 優先級 */
+.pri{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 8px;border-radius:8px;
+  font-size:13px;font-weight:900;letter-spacing:.02em;vertical-align:middle;margin-right:2px}
+.pS{background:linear-gradient(135deg,#ff3d81,#ff8a3d);color:#fff}
+.pA{background:rgba(255,201,77,.18);color:var(--gold);border:1px solid rgba(255,201,77,.45)}
+.pB{background:rgba(38,224,208,.14);color:#8ff5ec;border:1px solid rgba(38,224,208,.35)}
+.pC{background:rgba(142,151,168,.14);color:var(--dim2);border:1px solid rgba(142,151,168,.3)}
+.legend{display:grid;gap:8px;margin:10px 0}
+.legend div{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--dim)}
+.legend b{color:var(--txt);font-weight:700}
+
+/* 章節切換 */
+.switch{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;margin:6px 0 0;scrollbar-width:none}
+.switch::-webkit-scrollbar{display:none}
+.switch a{flex:0 0 auto;font-size:13.5px;font-weight:800;padding:8px 13px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--dim);min-height:40px;display:inline-flex;align-items:center}
+.switch a.on{background:linear-gradient(135deg,var(--cyan),#3ef0c4);border-color:transparent;color:#06231f}
+
+/* 任務列表 */
+details.m{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:14px;padding:0;margin:9px 0;overflow:hidden}
+details.m>summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:800;font-size:16px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+details.m>summary::-webkit-details-marker{display:none}
+details.m[open]>summary{border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+details.m .body{padding:4px 14px 14px}
+details.m .body ol{padding-left:20px}
+.sect{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--dim2);text-transform:uppercase;margin:26px 0 2px}
+
+/* 詳情頁 */
+.hero2{display:flex;gap:14px;align-items:center;margin:14px 0}
+.hero2 .big{font-size:44px;line-height:1;filter:drop-shadow(0 6px 18px rgba(255,61,129,.35))}
+.kv2{display:grid;grid-template-columns:92px 1fr;gap:8px 12px;margin:12px 0;font-size:15px}
+.kv2 dt{color:var(--dim2);font-size:13.5px;font-weight:800}
+.kv2 dd{margin:0}
+.steplist{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steplist li{counter-increment:s;position:relative;padding-left:34px;margin:9px 0}
+.steplist li:before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:7px;
+  background:rgba(255,61,129,.16);border:1px solid rgba(255,61,129,.4);color:#ff9dc0;font-size:12px;font-weight:900;
+  display:flex;align-items:center;justify-content:center}
+.verdict{border-left:3px solid var(--cyan);padding-left:12px;color:var(--dim);font-size:15px}
+.back{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:var(--cyan);margin:6px 0 0}
+.weap a.card, .veh a.card{display:block;color:inherit}
 .note{font-size:13.5px;color:var(--dim2);border-left:3px solid var(--line);padding-left:10px;margin:10px 0}
