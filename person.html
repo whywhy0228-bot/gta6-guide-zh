@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>人物｜GTA 6 繁中攻略</title>
+<meta name="theme-color" content="#0b0d13">
+<link rel="stylesheet" href="style.css?v=13">
+<style>
+.phead{padding:14px 0 4px}
+.phead h1{font-size:26px;margin:6px 0 4px}
+.phead .en{font-size:13px;color:var(--dim2);font-weight:700}
+.pmeta{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.pmeta span{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px;background:#22303c;color:#9fb6c8}
+.pdesc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:15px;line-height:1.65}
+.plist a{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:12px 13px;margin-bottom:8px;text-decoration:none;color:var(--txt);font-size:14px;font-weight:700}
+.plist a .ar{margin-left:auto;color:var(--dim2)}
+h2.sec{font-size:15px;margin:20px 0 8px;color:var(--dim)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pgrid a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;text-decoration:none;color:var(--txt)}
+.pgrid b{display:block;font-size:14.5px}
+.pgrid span{font-size:11.5px;color:var(--dim2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="back" href="index.html">← 返回</a>
+  <h1 id="ttl">人物</h1>
+</header>
+<div id="app"></div>
+</div>
+
+<nav class="bot">
+  <a href="index.html"><span class="ic">◉</span>首頁</a>
+  <a href="ch1.html"><span class="ic">▤</span>攻略</a>
+  <a href="map.html"><span class="ic">◈</span>地圖</a>
+  <a href="missables.html"><span class="ic">⚠</span>易漏</a>
+  <a href="weapons.html"><span class="ic">✦</span>武器</a>
+</nav>
+
+<script src="data/people.js?v=1"></script>
+<script>
+const id = new URLSearchParams(location.search).get('id');
+const list = window.PEOPLE || [];
+const app = document.getElementById('app');
+const it = id ? list.find(x => x.id === id) : null;
+
+if (!id){
+  document.getElementById('ttl').textContent = '人物';
+  app.innerHTML = `<div class="pgrid">${list.map(p=>`<a href="person.html?id=${p.id}"><b>${p.name}</b><span>${p.role}</span></a>`).join('')}</div>`;
+} else if (!it){
+  app.innerHTML = '<div class="card"><h2>搵唔到呢個人物</h2><p><a href="person.html">睇全部人物</a></p></div>';
+} else {
+  document.title = it.name + '｜人物｜GTA 6 繁中攻略';
+  document.getElementById('ttl').textContent = '人物';
+  const i = list.indexOf(it), prev = list[i-1], next = list[i+1];
+  app.innerHTML = `
+  <div class="phead">
+    <div class="phead"><h1>${it.name}</h1><div class="en">${it.en}</div></div>
+    <div class="pmeta"><span>${it.role}</span><span>第 ${it.ch} 章</span></div>
+  </div>
+  <div class="pdesc">${it.desc}</div>
+  ${it.rel && it.rel.length ? `<h2 class="sec">相關物品</h2><div class="plist">${it.rel.map(r=>`<a href="${r.h}">${r.t}<span class="ar">›</span></a>`).join('')}</div>` : ''}
+  <div style="display:flex;gap:10px;margin:18px 0 90px">
+    ${prev?`<a href="person.html?id=${prev.id}" style="flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;text-decoration:none;color:var(--txt);font-weight:800;font-size:13px">← ${prev.name}</a>`:''}
+    ${next?`<a href="person.html?id=${next.id}" style="flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;text-decoration:none;color:var(--txt);font-weight:800;font-size:13px">${next.name} →</a>`:''}
+  </div>`;
+}
+</script>
+</body>
+</html>
