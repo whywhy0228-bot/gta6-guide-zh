@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>地圖｜GTA 6 繁中攻略</title>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <style>
-.mapbox{position:relative;margin:10px 0 18px;border-radius:18px;overflow:hidden;border:1px solid var(--line);
-  background:#07131c;touch-action:none;height:min(64vh,calc(100vh - 300px));min-height:360px}
-#stage{position:absolute;inset:0;transform-origin:0 0}
-#stage svg{display:block;width:100%;height:auto}
+.mapbox{position:relative;margin:10px 0 16px;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  background:#06121b;touch-action:none;aspect-ratio:4/5;max-height:86vh;height:auto;min-height:380px}
+#stage{position:absolute;left:0;top:0;width:1200px;height:1500px;transform-origin:0 0}
+#stage svg{display:block;width:1200px;height:1500px}
 .toolbar{position:absolute;right:10px;bottom:12px;display:flex;flex-direction:column;gap:8px;z-index:5}
 .toolbar button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(22,26,37,.92);
   color:var(--txt);font-size:18px;font-weight:900}
@@ -19,7 +19,7 @@
 .searchbar input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);
   padding:11px 13px;font-size:14px}
 .sheet{position:fixed;left:0;right:0;bottom:0;transform:translateY(110%);transition:transform .22s ease;visibility:hidden;
-  z-index:60;background:var(--card);border-top:1px solid var(--line);max-height:66vh;overflow:auto;
+  z-index:60;background:var(--card);border-top:1px solid var(--line);max-height:62vh;overflow:auto;
   padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
 .sheet.show{transform:translateY(0);visibility:visible}
 .sheet h3{margin:2px 0 10px;font-size:16px}
@@ -32,15 +32,15 @@
 .row .ar{color:var(--dim2)}
 .cl{cursor:pointer}
 .cl circle{stroke:#04101a;stroke-width:2.5}
-.cl text{font-size:11px;font-weight:900;fill:#04101a;pointer-events:none}
-.cl .lbl{fill:#dbe6f0;font-size:10.5px;font-weight:800;paint-order:stroke;stroke:#07131c;stroke-width:3}
+.cl text{font-size:22px;font-weight:900;fill:#04101a;pointer-events:none}
+.cl .lbl{fill:#dbe6f0;font-size:12px;font-weight:800;paint-order:stroke;stroke:#06121b;stroke-width:3.5}
 </style>
 </head>
 <body>
 <header class="top">
   <a class="back" href="index.html">← 返回</a>
-  <h1>Leonida 地圖</h1>
-  <p class="sub">撳區睇入面有咩，雙指縮放。位置去到區，唔係街口。</p>
+  <h1>Leonida 全境地圖</h1>
+  <p class="sub">全州五區。撳區睇有咩，雙指放大。</p>
 </header>
 
 <main>
@@ -56,44 +56,86 @@
 
   <div class="mapbox" id="box">
     <div id="stage">
-      <svg viewBox="0 0 1000 1240" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 1200 1500" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#081a26"/><stop offset="1" stop-color="#04121b"/>
+            <stop offset="0" stop-color="#071d29"/><stop offset="1" stop-color="#03101a"/>
           </linearGradient>
           <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#16292d"/><stop offset="1" stop-color="#101f26"/>
+            <stop offset="0" stop-color="#1b3336"/><stop offset="1" stop-color="#12242a"/>
+          </linearGradient>
+          <linearGradient id="city" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#26343f"/><stop offset="1" stop-color="#1a252e"/>
           </linearGradient>
         </defs>
 
-        <rect width="1000" height="1240" fill="url(#sea)"/>
-        <g stroke="#12303f" stroke-width="1" opacity=".5" fill="none">
-          <path d="M0,1050 C240,1010 420,1100 700,1060"/><path d="M0,1120 C260,1080 460,1160 720,1120"/>
-          <path d="M0,980 C220,940 430,1020 690,980"/>
+        <rect width="1200" height="1500" fill="url(#sea)"/>
+        <g stroke="#0e2c3b" stroke-width="1.2" fill="none" opacity=".45">
+          <path d="M0,1290 C300,1250 620,1330 900,1290 C1050,1268 1140,1284 1200,1272"/>
+          <path d="M0,1380 C320,1340 660,1420 940,1380 C1080,1358 1150,1372 1200,1362"/>
+          <path d="M0,1450 C340,1414 700,1484 980,1448"/>
         </g>
 
-        <path d="M300,60 C420,30 600,20 760,60 C880,90 960,150 962,250 C966,360 900,430 830,470
-                 C760,510 700,560 640,600 C580,640 520,640 470,600 C420,560 400,500 370,450
-                 C340,400 300,370 290,300 C282,230 270,110 300,60 Z"
-              fill="url(#land)" stroke="#2f5b63" stroke-width="2"/>
-        <path d="M880,150 C930,150 960,190 952,240 C944,292 900,318 862,306 C824,294 812,250 826,208 C838,172 852,150 880,150 Z"
-              fill="#132530" stroke="#2f5b63" stroke-width="2"/>
-        <g fill="url(#land)" stroke="#2f5b63" stroke-width="2">
-          <path d="M120,660 C170,646 226,654 244,682 C262,710 236,736 190,738 C142,740 108,720 106,696 C104,678 108,666 120,660 Z"/>
-          <path d="M270,700 C312,694 344,712 344,736 C344,762 308,776 274,768 C242,760 236,736 248,718 C254,708 260,702 270,700 Z"/>
-          <path d="M96,780 C150,766 206,778 214,810 C222,844 176,866 128,858 C82,850 62,824 70,802 C74,790 82,784 96,780 Z"/>
-          <path d="M228,800 C272,794 300,812 300,838 C300,866 264,880 230,872 C198,864 192,838 202,820 C208,810 216,804 228,800 Z"/>
-          <path d="M84,896 C146,880 206,894 216,930 C226,968 172,992 114,982 C60,972 40,944 50,920 C56,906 66,900 84,896 Z"/>
-          <path d="M232,924 C276,918 306,938 306,966 C306,996 268,1010 232,1000 C198,990 192,964 202,946 C208,936 216,928 232,924 Z"/>
-          <path d="M60,1000 C104,992 132,1010 132,1036 C132,1064 96,1078 62,1070 C30,1062 26,1038 36,1020 C42,1010 48,1004 60,1000 Z"/>
-          <path d="M196,1034 C244,1024 278,1044 278,1074 C278,1106 238,1122 198,1112 C160,1102 152,1074 164,1054 C170,1044 180,1038 196,1034 Z"/>
+        <!-- 大陸：Leonida 主體 -->
+        <path d="M470,150 C560,120 700,108 820,130 C930,150 1010,200 1046,290
+                 C1082,384 1064,470 1024,540 C986,606 940,660 916,730
+                 C892,802 900,880 872,946 C846,1008 790,1052 742,1104
+                 C694,1156 660,1214 620,1276 C584,1332 532,1352 484,1320
+                 C436,1288 418,1220 402,1152 C386,1084 352,1030 316,972
+                 C280,914 246,846 240,772 C234,690 262,614 296,548
+                 C332,478 336,410 350,340 C364,270 420,182 470,150 Z"
+              fill="url(#land)" stroke="#35626b" stroke-width="2.5"/>
+        <!-- 內陸湖 -->
+        <path d="M640,420 C700,404 756,420 770,462 C784,506 744,540 692,536 C640,532 606,500 610,462 C612,440 622,428 640,420 Z"
+              fill="#0b2a37" stroke="#2b5360" stroke-width="1.5"/>
+        <!-- 水庫 -->
+        <path d="M560,640 C596,630 622,644 622,668 C622,694 592,706 562,698 C534,690 530,662 542,650 C546,646 552,642 560,640 Z"
+              fill="#0b2a37" stroke="#2b5360" stroke-width="1.5"/>
+        <!-- 罪惡市群島 -->
+        <path d="M840,900 C900,878 962,890 984,930 C1006,972 976,1012 922,1016 C868,1020 828,992 824,952 C822,928 828,908 840,900 Z"
+              fill="url(#city)" stroke="#3f6f78" stroke-width="2"/>
+        <path d="M1000,880 C1044,868 1080,886 1084,918 C1088,952 1056,976 1016,970 C976,964 958,934 970,908 C974,896 984,886 1000,880 Z"
+              fill="url(#city)" stroke="#3f6f78" stroke-width="2"/>
+        <!-- 群島鏈 -->
+        <g fill="url(#land)" stroke="#35626b" stroke-width="2">
+          <path d="M470,1160 C516,1146 560,1158 566,1186 C572,1216 534,1236 492,1232 C450,1228 430,1200 442,1178 C448,1168 456,1164 470,1160 Z"/>
+          <path d="M400,1220 C444,1208 480,1222 484,1248 C488,1276 452,1294 414,1288 C376,1282 362,1254 374,1234 C380,1224 388,1224 400,1220 Z"/>
+          <path d="M330,1276 C372,1264 406,1278 410,1304 C414,1332 378,1350 342,1344 C306,1338 292,1310 302,1290 C308,1280 318,1280 330,1276 Z"/>
+          <path d="M262,1330 C302,1318 334,1332 338,1358 C342,1386 308,1402 274,1396 C240,1390 228,1362 238,1342 C244,1332 252,1332 262,1330 Z"/>
+          <path d="M196,1386 C232,1374 262,1388 264,1412 C266,1438 236,1452 206,1446 C176,1440 166,1414 176,1396 C180,1388 188,1388 196,1386 Z"/>
+          <path d="M132,1436 C164,1426 190,1440 192,1462 C194,1486 168,1498 142,1492 C116,1486 108,1462 116,1446 C120,1438 126,1438 132,1436 Z"/>
+          <path d="M372,1104 C408,1094 436,1106 438,1128 C440,1152 414,1164 386,1160 C358,1156 350,1132 358,1116 C362,1108 366,1108 372,1104 Z"/>
         </g>
 
-        <g fill="none" stroke="#3d6b57" stroke-width="3" stroke-linecap="round" opacity=".85">
-          <path d="M120,700 C160,760 180,830 210,900 C232,952 250,1000 262,1046"/>
-          <path d="M300,80 C340,180 360,290 380,380 C400,470 430,540 470,590"/>
-          <path d="M380,380 C470,360 560,360 650,330 C740,300 840,260 900,220"/>
-          <path d="M640,600 C700,520 760,440 820,380"/>
+        <!-- 公路 -->
+        <g fill="none" stroke="#46775f" stroke-width="3.4" stroke-linecap="round" opacity=".9">
+          <path d="M420,300 C470,470 480,640 520,800 C560,960 600,1090 640,1180"/>
+          <path d="M520,800 C620,780 740,760 840,780 C900,792 940,860 950,940"/>
+          <path d="M520,800 C480,900 460,1000 470,1120 C478,1200 500,1260 520,1300"/>
+          <path d="M940,940 C960,1010 960,1070 940,1120"/>
+        </g>
+
+        <!-- 區域名 -->
+        <g id="zlabels" font-size="30" font-weight="800" fill="#9fb8c9"
+           paint-order="stroke" stroke="#06121b" stroke-width="7">
+          <text x="1004" y="836">罪惡海灘</text>
+          <text x="872" y="878">罪惡市</text>
+          <text x="1064" y="1000">小古巴</text>
+          <text x="700" y="300">安柏希亞</text>
+          <text x="392" y="560">蓋爾霍恩港</text>
+          <text x="300" y="700">野豬角</text>
+          <text x="470" y="880">巴爾塞羅</text>
+          <text x="470" y="1040">南風</text>
+          <text x="612" y="880">佩利肯谷</text>
+          <text x="430" y="1130">華森灣</text>
+          <text x="500" y="1210">漢姆萊特</text>
+          <text x="316" y="1214">濕人灣</text>
+          <text x="286" y="1140">腹灣</text>
+          <text x="420" y="1104">山貓礁</text>
+          <text x="356" y="1330">蘭托礁島</text>
+          <text x="196" y="1330">許可礁島群</text>
+          <text x="150" y="1284">里克薩斯礁島</text>
+          <text x="118" y="1410">零英里</text>
         </g>
 
         <g id="clusters"></g>
@@ -112,7 +154,8 @@
   </div>
 
   <div class="card" style="margin-top:12px;margin-bottom:80px">
-    <b>點解係區域級：</b>官方地圖嘅遊戲座標未公開，硬猜街口只會誤導。呢個地圖保證「喺邊一區、有幾多未拎」，實際路線喺詳細頁。<br><a href="verify.html">資料核實狀態</a>
+    <b>範圍：</b>全 Leonida 五區（罪惡市、蓋爾霍恩港、巴爾塞羅、安柏希亞、群島）。位置去到區，唔係街口。<br>
+    <a href="verify.html">資料核實狀態</a>
   </div>
 </main>
 
@@ -136,12 +179,13 @@
 <script src="data/vehicles.js?v=6"></script>
 <script>
 const Z = {
-  "蘭托礁島":[168,838], "蘭托礁島海岸":[104,806], "漢姆萊特":[262,742], "漢姆萊特沼澤":[214,690],
-  "佩利肯谷":[470,540], "濕人灣":[268,838], "腹灣":[204,772], "華森灣":[150,700],
-  "山貓礁":[236,650], "山貓灣":[300,676], "許可礁島群":[96,930], "里克薩斯礁島":[240,972],
-  "聖阿塔威海峽":[74,1020], "零英里":[62,860], "巴爾塞羅":[372,318], "南風":[340,452],
-  "蓋爾霍恩港":[406,250], "罪惡市":[884,222], "南區":[762,296], "小古巴":[890,330],
-  "市中心":[826,300], "卡普里":[590,394], "其他":[700,470], "摩西車庫":[470,340]
+  "蘭托礁島":[356,1330], "蘭托礁島海岸":[300,1300], "漢姆萊特":[500,1210], "漢姆萊特沼澤":[452,1160],
+  "佩利肯谷":[612,880], "濕人灣":[316,1214], "腹灣":[286,1140], "華森灣":[430,1130],
+  "山貓礁":[420,1104], "山貓灣":[470,1084], "許可礁島群":[196,1330], "里克薩斯礁島":[150,1284],
+  "聖阿塔威海峽":[112,1444], "零英里":[118,1410], "巴爾塞羅":[470,880], "南風":[470,1040],
+  "蓋爾霍恩港":[392,560], "罪惡市":[880,860], "南區":[930,960], "小古巴":[1070,986],
+  "市中心":[962,880], "卡普里":[600,760], "其他":[700,1010], "摩西車庫":[660,700],
+  "安柏希亞":[700,300], "野豬角":[300,700], "罪惡海灘":[1004,836]
 };
 const R = {
  "swamp-bait-akulus":"漢姆萊特沼澤","cruel-huntsman-sm69":"佩利肯谷","crabshack-vf5":"佩利肯谷",
@@ -193,21 +237,20 @@ function render(){
     const counts = {w:0, v:0, shop:0};
     list.forEach(i => counts[i.type]++);
     const main = counts.w >= counts.v && counts.w >= counts.shop ? 'w' : (counts.v >= counts.shop ? 'v' : 'shop');
-    const r = 14 + Math.min(10, list.length * 1.4);
+    const r = 24 + Math.min(16, list.length * 2.2);
 
     const grp = document.createElementNS(SVGNS,'g');
     grp.setAttribute('class','cl');
-    grp.setAttribute('transform',`translate(${a[0]},${a[1]})`);
+    grp.setAttribute('transform','translate(' + a[0] + ',' + (a[1]-30) + ')');
 
     const hit = document.createElementNS(SVGNS,'circle');
-    hit.setAttribute('r', String(r+16));
-    hit.setAttribute('fill', 'rgba(0,0,0,0)');
-    hit.setAttribute('pointer-events', 'all');
+    hit.setAttribute('r', String(r+22)); hit.setAttribute('fill','rgba(0,0,0,0)');
+    hit.setAttribute('pointer-events','all');
     grp.appendChild(hit);
 
     const halo = document.createElementNS(SVGNS,'circle');
     halo.setAttribute('r', String(r+6));
-    halo.setAttribute('fill', hasS ? 'rgba(255,90,82,.20)' : 'rgba(255,255,255,.05)');
+    halo.setAttribute('fill', hasS ? 'rgba(255,90,82,.22)' : 'rgba(255,255,255,.05)');
     grp.appendChild(halo);
 
     const c = document.createElementNS(SVGNS,'circle');
@@ -219,13 +262,7 @@ function render(){
     t.textContent = list.length;
     grp.appendChild(t);
 
-    const l = document.createElementNS(SVGNS,'text');
-    l.setAttribute('class','lbl'); l.setAttribute('text-anchor','middle'); l.setAttribute('y', String(r+16));
-    l.textContent = zone;
-    grp.appendChild(l);
-
     grp.dataset.zone = zone;
-    grp.addEventListener('click', e => { e.stopPropagation(); openSheet(zone, list); });
     gEl.appendChild(grp);
   });
 }
@@ -250,8 +287,8 @@ document.getElementById('q').addEventListener('input', e => { query = e.target.v
 render();
 
 const stage = document.getElementById('stage'), box = document.getElementById('box');
-let s = 1, tx = 0, ty = 0, start = null, pinch = null;
-const W = 1000, H = 1240;
+let s = 1, tx = 0, ty = 0, start = null, down = null, pinch = null;
+const W = 1200, H = 1500;
 function apply(){ stage.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')'; }
 function clamp(){
   const bw = box.clientWidth, bh = box.clientHeight;
@@ -259,13 +296,11 @@ function clamp(){
   if (H*s > bh) ty = Math.min(0, Math.max(bh - H*s, ty));
 }
 function fit(){
-  const pad = 8;
-  s = Math.min((box.clientWidth - pad*2) / W, (box.clientHeight - pad*2) / H);
+  s = Math.min((box.clientWidth - 6) / W, (box.clientHeight - 6) / H);
   tx = (box.clientWidth - W*s) / 2;
   ty = (box.clientHeight - H*s) / 2;
   apply();
 }
-let down = null;
 box.addEventListener('pointerdown', e => {
   const cl = e.target.closest && e.target.closest('.cl');
   down = {x:e.clientX, y:e.clientY, zone: cl ? cl.dataset.zone : null};
@@ -288,7 +323,7 @@ box.addEventListener('pointerup', e => {
   }
   start = null; down = null;
 });
-box.addEventListener('pointercancel', () => start = null);
+box.addEventListener('pointercancel', () => { start = null; down = null; });
 box.addEventListener('touchstart', e => {
   if (e.touches.length === 2){
     const a = e.touches[0], b = e.touches[1];
@@ -299,13 +334,13 @@ box.addEventListener('touchmove', e => {
   if (e.touches.length === 2 && pinch){
     const a = e.touches[0], b = e.touches[1];
     const d = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
-    s = Math.min(2.6, Math.max(0.5, pinch.s * d / pinch.d));
+    s = Math.min(3.2, Math.max(0.45, pinch.s * d / pinch.d));
     clamp(); apply();
   }
 }, {passive:true});
 box.addEventListener('touchend', () => pinch = null);
-document.getElementById('zin').onclick = () => { s = Math.min(2.6, s*1.25); clamp(); apply(); };
-document.getElementById('zout').onclick = () => { s = Math.max(0.5, s/1.25); clamp(); apply(); };
+document.getElementById('zin').onclick = () => { s = Math.min(3.2, s*1.3); clamp(); apply(); };
+document.getElementById('zout').onclick = () => { s = Math.max(0.45, s/1.3); clamp(); apply(); };
 document.getElementById('zreset').onclick = fit;
 fit();
 window.addEventListener('resize', fit);
