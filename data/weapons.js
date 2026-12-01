@@ -318,7 +318,7 @@ window.WEAPONS=[
   "map": "wmap-lapolia-vfg1-gold.webp",
   "name": "黑蛾幫 VF-G1（華森灣）",
   "en": "Lapolia Negra VF-G1 Gold",
-  "cls": "突擊步槍（抑制）",
+  "cls": "突擊步槍（附抑制器）",
   "ammo": "步槍彈",
   "ch": "第一章",
   "pri": "S",
