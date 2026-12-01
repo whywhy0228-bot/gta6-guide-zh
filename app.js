@@ -105,12 +105,14 @@ function renderDetail(){
     <div class="hero2"><div class="big">${d.icon || (isW?'🔫':'🚗')}</div>
       <div><h1 style="margin:0 0 4px;font-size:26px">${esc(d.name)}</h1>
       <p class="sub" style="font-size:14px;margin:0">${esc(d.en||'')}</p></div></div>
+    ${d.img?`<img class="shot" loading="lazy" src="img/${d.img}" alt="${esc(d.name)}">`:''}
     <div class="card"><dl class="kv2">${rows}</dl>
       <p class="verdict">${esc(d.why)}</p></div>
     <h2><span class="bar"></span>點樣拎</h2>
     <div class="card"><ol class="steplist">${d.how.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
       ${d.note?`<p class="note">${esc(d.note)}</p>`:''}</div>
     ${d.alt?`<div class="card"><b>替代品／點揀</b><p class="small" style="margin:6px 0 0">${esc(d.alt)}</p></div>`:''}
+    ${d.map?`<h2><span class="bar"></span>地圖位置</h2><img class="shot" loading="lazy" src="img/${d.map}" alt="${esc(d.name)} 位置地圖">`:''}
     <div class="card tight"><b>跟住去邊</b>
       <p class="small" style="margin:6px 0 0">
         <a href="${isW?'weapons.html':'vehicles.html'}">← 返${isW?'金色武器圖鑑':'載具攻略'}</a>

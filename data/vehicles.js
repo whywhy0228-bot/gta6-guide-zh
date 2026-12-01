@@ -2,7 +2,7 @@
    優先級：S 必做、A 推薦、B 有時間先做、C 可以跳 */
 window.VEHICLES = [
 {
-  id:"vanessa-growler", name:"凡妮莎嘅粉紅 Pfister Growler", en:"Vanessa's Pink Pfister Growler",
+  id:"vanessa-growler",img:"v-vanessa-growler.webp", name:"凡妮莎嘅粉紅 Pfister Growler", en:"Vanessa's Pink Pfister Growler",
   cls:"跑車", ch:"第三章", pri:"S", miss:true, icon:"🩷",
   where:"La Perle，Del Rio 大道車庫（Auntie's Place 附近、汽車旅館旁邊條巷入去）",
   trigger:"搬入灣濱公寓之後，調查 201 號房三個線索再開車庫。",
@@ -19,7 +19,7 @@ window.VEHICLES = [
   note:"第三章完之前一定要去，第四章之後房同車庫都入唔到。"
 },
 {
-  id:"moses-crawler", name:"'82 爬行者（日常代步車）", en:"'82 Crawler",
+  id:"moses-crawler",img:"v-moses-crawler.webp", name:"'82 爬行者（日常代步車）", en:"'82 Crawler",
   cls:"越野車", ch:"第二章", pri:"A", miss:false, icon:"🚙",
   where:"搜索區中央一棟老房子旁邊（摩西嘅委託）",
   trigger:"完成「摩西」之後，技師傳相叫你偷車。",
@@ -48,7 +48,7 @@ window.VEHICLES = [
   alt:"賣咗佢換現金都係一個選擇。"
 },
 {
-  id:"dominator-highway", name:"火爆公路霸者", en:"Highway Dominator",
+  id:"dominator-highway",img:"v-dominator-highway.webp", name:"火爆公路霸者", en:"Highway Dominator",
   cls:"肌肉車", ch:"第二章", pri:"B", miss:false, icon:"🔥",
   where:"拉卡斯卡拉汽車旅館（蓋爾霍恩港海灘邊）停車場",
   trigger:"搶劫點，冇任務限制。",
@@ -62,7 +62,7 @@ window.VEHICLES = [
   alt:"想收藏先做，代步用爬行者或者 Growler 更好。"
 },
 {
-  id:"nightblade", name:"西部暗夜之刃", en:"Western Nightblade",
+  id:"nightblade",img:"v-nightblade.webp", name:"西部暗夜之刃", en:"Western Nightblade",
   cls:"電單車", ch:"第二章", pri:"A", miss:false, icon:"🏍",
   where:"安柏希亞，終章幫中央車庫下層",
   trigger:"摩西偷車單之一，收到單就去得。",
@@ -150,7 +150,7 @@ window.VEHICLES = [
   note:"第四章開始之後酒店車道唔再係自由取車點。"
 },
 {
-  id:"land-comet-s2", name:"菲斯特陸上彗星 S2", en:"Pfister Comet S2 Land",
+  id:"land-comet-s2",img:"v-land-comet-s2.webp", name:"菲斯特陸上彗星 S2", en:"Pfister Comet S2 Land",
   cls:"跑車", ch:"第四章", pri:"A", miss:false, icon:"🏁",
   where:"名流進口汽車（「公司座駕」任務）",
   trigger:"完成「泳池日」後，去酒店大堂搵桑提諾。",
@@ -166,7 +166,7 @@ window.VEHICLES = [
   note:"揀車時可以用望尻掃描展示車，順便入圖鑑。"
 },
 {
-  id:"enduro-crest", name:"Dinka Enduro＋Crest 獨木舟", en:"Dinka Enduro & Crest",
+  id:"enduro-crest",img:"v-enduro-crest.webp", name:"Dinka Enduro＋Crest 獨木舟", en:"Dinka Enduro & Crest",
   cls:"電單車／小艇", ch:"第一章", pri:"B", miss:true, icon:"🛶",
   where:"傑森屋企下面同水邊",
   trigger:"終極版先有呢兩件獎勵載具。",
@@ -180,7 +180,7 @@ window.VEHICLES = [
   alt:"普通版玩家用 Ganado 代替。"
 },
 {
-  id:"ganado70", name:"'70 鋼納多", en:"'70 Ganado",
+  id:"ganado70",img:"v-ganado70.webp", name:"'70 鋼納多", en:"'70 Ganado",
   cls:"經典車", ch:"第一章", pri:"B", miss:false, icon:"🚙",
   where:"傑森本身架車",
   trigger:"序章之後就有。",

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>金色武器圖鑑｜GTA 6 懶人包</title>
 <meta name="theme-color" content="#0b0d13">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="wrap">
@@ -46,6 +46,7 @@
   <div class="chip" data-pf="C">C 可跳</div>
 </div>
 
+<div class="card"><p class="small" style="margin:0"><b>「金色武器」點定義：</b>指遊戲入面嘅獨特變體（Unique），多數有特殊塗裝或名字，唔一定係金色。每張卡撳入去見到武器實物圖同地圖位置。</p></div>
 <div id="list"></div>
 
 <div class="card warn">
@@ -65,7 +66,7 @@
   <a href="vehicles.html"><span class="ic">▣</span>載具</a>
 </nav>
 
-<script src="data/weapons.js?v=2"></script>
+<script src="data/weapons.js?v=4"></script>
 <script>
 (function(){
   var list = window.WEAPONS.slice().sort(function(a,b){return "SABC".indexOf(a.pri)-"SABC".indexOf(b.pri);});
@@ -73,13 +74,13 @@
     var tagCh = w.ch.indexOf('購買')>-1 ? '<span class="tag">買得到</span>' : '';
     var tagMiss = w.miss ? '<span class="tag rd">會消失</span>' : '';
     return '<a class="card weap" href="weapon.html?id='+w.id+'" data-ch="'+w.ch+(w.id.indexOf('buy-')===0?' 購買':'')+'" data-p="'+w.pri+'">'+
-      '<div class="ic">'+(w.icon||'🔫')+'</div>'+
+      (w.img?'<img class="thumb" loading="lazy" src="img/'+w.img+'" alt="'+w.name+'">':'<div class="ic">'+(w.icon||'🔫')+'</div>')+
       '<div class="t"><h4><span class="pri p'+w.pri+'">'+w.pri+'</span> '+w.name+' '+tagMiss+tagCh+'</h4>'+
       '<div class="loc">'+w.where+'</div>'+
       '<div class="how">'+w.why+'</div></div></a>';
   }).join("");
 })();
 </script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

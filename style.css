@@ -129,3 +129,5 @@ details.m .body ol{padding-left:20px}
 .back{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:var(--cyan);margin:6px 0 0}
 .weap a.card, .veh a.card{display:block;color:inherit}
 .note{font-size:13.5px;color:var(--dim2);border-left:3px solid var(--line);padding-left:10px;margin:10px 0}
+
+.weap .thumb{flex:0 0 64px;width:64px;height:64px;border-radius:12px;object-fit:cover;border:1px solid var(--line);background:#0e1119}
