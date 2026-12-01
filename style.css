@@ -131,3 +131,29 @@ details.m .body ol{padding-left:20px}
 .note{font-size:13.5px;color:var(--dim2);border-left:3px solid var(--line);padding-left:10px;margin:10px 0}
 
 .weap .thumb{flex:0 0 64px;width:64px;height:64px;border-radius:12px;object-fit:cover;border:1px solid var(--line);background:#0e1119}
+
+/* 地圖頁 */
+.mapwrap{margin-bottom:16px;background:#0a1620;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:10px 0 14px}
+#map{display:block;width:100%;height:auto;touch-action:manipulation}
+.pin{cursor:pointer}
+.pin .pc{stroke:#0a1620;stroke-width:2;fill:#2b3a47}
+.pin .wc{fill:#ff3d81}
+.pin .vc{fill:#26e0d0}
+.pin .sc{fill:#ffc94d}
+.pin.pS .pc{stroke:#ffc94d;stroke-width:3}
+.pin .pt{font-size:11px;font-weight:900;fill:#0b0d13;pointer-events:none}
+.zoom{display:flex;gap:8px;justify-content:flex-end;margin:2px 0 6px}
+.zoom button{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card);
+  color:var(--txt);font-size:19px;font-weight:900;cursor:pointer}
+.sheet{visibility:hidden;position:fixed;left:0;right:0;bottom:0;transform:translateY(110%);transition:transform .22s ease;
+  z-index:60;background:var(--card);border-top:1px solid var(--line);padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet.show{transform:translateY(0);visibility:visible}
+.sheet h3{margin:0 0 6px;font-size:17px}
+.sheet .dim{color:var(--dim2);font-size:13px;margin:0 0 8px}
+.sheet .small{font-size:13.5px;color:var(--dim);margin:0 0 12px}
+.sheet .go{display:inline-block;background:var(--pink);color:#fff;font-weight:900;font-size:14px;
+  padding:10px 16px;border-radius:12px}
+.sheet .x{position:absolute;right:12px;top:8px;background:none;border:0;color:var(--dim2);font-size:24px;cursor:pointer}
+
+body{padding-bottom:96px}
+#legend{margin-bottom:96px}
