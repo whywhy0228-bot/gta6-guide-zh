@@ -29,6 +29,13 @@
   </div>
 </div>
 
+<div class="chips">
+  <div class="chip on" data-pf="all">全部 <span data-pcount></span></div>
+  <div class="chip" data-pf="S">S 必做</div>
+  <div class="chip" data-pf="A">A 推薦</div>
+  <div class="chip" data-pf="B">B 有時間</div>
+</div>
+
 <div class="card">
   <div class="mini">
     <div><b>22</b><span>主線任務</span></div>
@@ -61,8 +68,8 @@
 
 <h2><span class="bar"></span>之後嘅主線，逐個嚟</h2>
 
-<details open>
-<summary>元交（開設銀行帳戶）</summary>
+<details open data-p="S">
+<summary><span class="pri pS">S</span> 元交（開設銀行帳戶）</summary>
 <img class="shot" loading="lazy" src="img/buck-me.webp" alt="元交：全福銀行開戶">
 <p class="cap">全福銀行，櫃員會叫你去角落搵經理。圖片：GTA Boss</p>
 <p><b>觸發：</b>完成「幫唐尼收拾善後」約半日後，露西亞打電話約你去全福銀行。地圖標「開設銀行帳戶」。</p>
@@ -75,8 +82,8 @@
 <p><b>要知：</b>支票戶口現金上限 $999，超過 $999 嘅消費要用手機付。家庭儲蓄入咗就提唔返，但角色死都唔會蝕，而且第一章上限 $5,000 達標後，第二章會派 $2,000 利息。</p>
 </details>
 
-<details>
-<summary>實地行動（洗船同水上飛機運貨）</summary>
+<details data-p="A">
+<summary><span class="pri pA">A</span> 實地行動（洗船同水上飛機運貨）</summary>
 <img class="shot" loading="lazy" src="img/down-to-earth.webp" alt="實地行動：水上飛機">
 <p class="cap">同露西亞飛去包坎灣，喺目標船旁邊水面降落。圖片：GTA Boss</p>
 <p><b>觸發：</b>完成「幫唐尼收拾善後」同「元交」後，去碼頭辦公室搵布萊恩，卡爾喺快艇旁等。</p>
@@ -90,8 +97,8 @@
 <p><b>易漏：</b>任務完之後隔日早上，廚房搵露西亞，跟佢出露台冥想。第一章限定，加專注，唔影響獎盃。</p>
 </details>
 
-<details>
-<summary>萬裡無雲（幫唐尼飛，救佢出埋伏）</summary>
+<details data-p="A">
+<summary><span class="pri pA">A</span> 萬裡無雲（幫唐尼飛，救佢出埋伏）</summary>
 <img class="shot" loading="lazy" src="img/clear-skies.webp" alt="萬裡無雲：水上飛機">
 <p class="cap">南風水上飛機，中午過後先去。圖片：GTA Boss</p>
 <p><b>觸發：</b>完成「實地行動」後布萊恩來電，地圖標出南風嘅水上飛機。建議中午過後先到。</p>
@@ -105,8 +112,8 @@
 <p><b>失敗條件：</b>唐尼死。佢行得慢，優先清佢身邊嘅人，唔好追遠處嘅敵人。</p>
 </details>
 
-<details>
-<summary>打造新生活（同露西亞砌茶几）</summary>
+<details data-p="B">
+<summary><span class="pri pB">B</span> 打造新生活（同露西亞砌茶几）</summary>
 <img class="shot" loading="lazy" src="img/building-a-life.webp" alt="打造新生活：客廳茶几">
 <p class="cap">純劇情關，冇戰鬥。圖片：GTA Boss</p>
 <p><b>觸發：</b>「萬裡無雲」完結後自動開始，唔使去地圖接。</p>
@@ -118,8 +125,8 @@
 </ol>
 </details>
 
-<details>
-<summary>一日解放（遊艇派對，易漏太陽眼鏡）</summary>
+<details data-p="A">
+<summary><span class="pri pA">A</span> 一日解放（遊艇派對，易漏太陽眼鏡）</summary>
 <img class="shot" loading="lazy" src="img/day-release.webp" alt="一日解放：遊艇派對">
 <p class="cap">遊艇中層樓梯口，一對情侶會送露西亞太陽眼鏡。圖片：GTA Boss</p>
 <p><b>觸發：</b>完成「實地行動」後，馬蒂亞約你去鏽蝕船錨。</p>
@@ -134,8 +141,8 @@
 <p><b>易漏：</b>落第一段樓梯之後，沿遊艇繞去第二段樓梯，樓梯口一對情侶會送太陽眼鏡。唔行過去就冇。</p>
 </details>
 
-<details>
-<summary>身陷沼澤（屠宰場，救洛莉）</summary>
+<details data-p="A">
+<summary><span class="pri pA">A</span> 身陷沼澤（屠宰場，救洛莉）</summary>
 <img class="shot" loading="lazy" src="img/swamped.webp" alt="身陷沼澤：碼頭起點">
 <p class="cap">由布萊恩碼頭出發，記得帶長槍。圖片：GTA Boss</p>
 <p><b>觸發：</b>完成「一日解放」、「萬裡無雲」、「打造新生活」後，布萊恩喺碼頭儲藏室等。</p>
@@ -152,8 +159,8 @@
 <p><b>時機：</b>任務開頭卡爾會傳短訊叫你去鏽蝕船錨飲嘢。呢個係限時支線，過咗就冇，見下面「支線」一節。</p>
 </details>
 
-<details>
-<summary>阿唐的消失（拎 .38 左輪，最易漏）</summary>
+<details data-p="S">
+<summary><span class="pri pS">S</span> 阿唐的消失（拎 .38 左輪，最易漏）</summary>
 <img class="shot" loading="lazy" src="img/don-gone.webp" alt="阿唐的消失：唐尼嘅紅色 Blista">
 <p class="cap">紅色 '85 Blista 後備箱，燒車前一定要開。圖片：GTA Boss</p>
 <p><b>觸發：</b>完成「身陷沼澤」後，布萊恩叫你去唐尼拖車清場。地圖標「前往唐尼的拖車」。</p>
@@ -169,8 +176,8 @@
 <p><b>三個易漏：</b>太陽眼鏡（打架時有機會跌落地，要執返，之後去衣櫃認領）、後備箱 .38（車毀就冇）、降旗嘅專業分。</p>
 </details>
 
-<details>
-<summary>重新整頓（同卡爾釣魚）</summary>
+<details data-p="S">
+<summary><span class="pri pS">S</span> 重新整頓（同卡爾釣魚）</summary>
 <img class="shot" loading="lazy" src="img/recalibration.webp" alt="重新整頓：卡爾屋企">
 <p class="cap">卡爾屋企後面水邊。圖片：GTA Boss</p>
 <p><b>觸發：</b>「阿唐的消失」進行中或完成後，露西亞打電話。回家再出發。</p>
@@ -186,8 +193,8 @@
 </div>
 </details>
 
-<details>
-<summary>遊客陷阱（第一章不可回頭點）</summary>
+<details data-p="S">
+<summary><span class="pri pS">S</span> 遊客陷阱（第一章不可回頭點）</summary>
 <img class="shot" loading="lazy" src="img/tourist-trap.webp" alt="遊客陷阱：草澤國家公園遊客中心">
 <p class="cap">草澤國家公園遊客中心，置物櫃喺斜坡盡頭。圖片：GTA Boss</p>
 <p><b>觸發：</b>完成「重新整頓」後，蘭托礁島南邊沙灘出現標記。日頭露西亞喺沙灘執垃圾，夜晚佢喺傑森屋企。行埋去就開始。</p>
@@ -207,8 +214,8 @@
 <p><b>額外：</b>行去置物櫃途中可以按住 R2 拖手，傑森拎袋時會出一個關係心，係呢關唯一一個。</p>
 </details>
 
-<details>
-<summary>溫暖的家（火場逃出，拎安蒂外套）</summary>
+<details data-p="S">
+<summary><span class="pri pS">S</span> 溫暖的家（火場逃出，拎安蒂外套）</summary>
 <img class="shot" loading="lazy" src="img/home-sweet-home.webp" alt="溫暖的家：傑森高腳屋">
 <p class="cap">傑森間高腳屋起火，露西亞要潛行逃離警察包圍。圖片：GTA Boss</p>
 <p><b>觸發：</b>「遊客陷阱」完結後即刻開始，你操作露西亞。</p>
@@ -222,8 +229,8 @@
 <p><b>兩個結局：</b>叫安蒂＝有外套；自己揸車或搭船走＝冇外套，但一樣過關。想儲衫就一定要叫安蒂，而且唔可以被發現。</p>
 </details>
 
-<details>
-<summary>出院時間（醫院打到上救護車）</summary>
+<details data-p="A">
+<summary><span class="pri pA">A</span> 出院時間（醫院打到上救護車）</summary>
 <img class="shot" loading="lazy" src="img/discharge-time.webp" alt="出院時間：醫院大堂">
 <p class="cap">罪惡市醫院大堂，上二樓 203 房。圖片：GTA Boss</p>
 <p><b>觸發：</b>「溫暖的家」完結後自動開始，唔使接。</p>
@@ -296,71 +303,71 @@
 <h2><span class="bar"></span>前半段主線速查</h2>
 <p class="small">如果你要返返去補嘢或者想知邊個位解鎖咩，開下面嘅摺疊項。</p>
 
-<details>
-<summary>出門獵魚（序章之後）</summary>
+<details data-p="A">
+<summary><span class="pri pA">A</span> 出門獵魚（序章之後）</summary>
 <img class="shot" loading="lazy" src="img/gone-fishing.webp" alt="出門獵魚：水上飛機">
 <p class="cap">揸快艇跟住唐尼嘅水上飛機。圖片：GTA Boss</p>
 <p>跟飛機執包裹，靠近時減速等卡爾撈。到佩利肯谷沼澤用望遠鏡睇碼頭。救唐尼，之後跑去飛機。左邊紅白拖車入面有現金，係一次性目標。降落布萊恩碼頭後，傑森屋企同獎盃「宛如樂園」解鎖。</p>
 </details>
 
-<details>
-<summary>整裝待發（買第一把槍）</summary>
+<details data-p="A">
+<summary><span class="pri pA">A</span> 整裝待發（買第一把槍）</summary>
 <img class="shot" loading="lazy" src="img/gear-up.webp" alt="整裝待發：武裝國度">
 <p class="cap">武裝國度，出門口會有三個獵魚王幫。圖片：GTA Boss</p>
 <p>去武裝國度同店員講，買霰彈槍或戰術步槍。錢唔夠就先買霰彈。出門口被三個幫派伏擊，清咗佢哋等電話。</p>
 </details>
 
-<details>
-<summary>實驗室費用（收租，兩個密碼）</summary>
+<details data-p="A">
+<summary><span class="pri pA">A</span> 實驗室費用（收租，兩個密碼）</summary>
 <img class="shot" loading="lazy" src="img/lab-fees.webp" alt="實驗室費用：店員">
 <p class="cap">舖頭鎖門，先打電話俾布萊恩。圖片：GTA Boss</p>
 <p>喺門口打電話，店員冇錢，打一拳，佢會俾你拎後面儲藏室嘅貨，密碼 <span class="mono">0420</span>（店內筆記本都寫住）。送去南邊倉庫，密碼 <span class="mono">7700</span>。報酬 $600，信箱拎。</p>
 </details>
 
-<details>
-<summary>只是小擦傷（免費修車）</summary>
+<details data-p="B">
+<summary><span class="pri pB">B</span> 只是小擦傷（免費修車）</summary>
 <img class="shot" loading="lazy" src="img/just-a-scratch.webp" alt="只是小擦傷：修車廠">
 <p class="cap">海濱汽車保修。圖片：GTA Boss</p>
 <p>揸 '70 鋼納多去修車廠，同技師講，選引擎用免費維修，再重新噴漆任揀顏色。唔好課金升級，架車第二章會換。</p>
 </details>
 
-<details>
-<summary>避人耳目（偷紅色不死鳥）</summary>
+<details data-p="B">
+<summary><span class="pri pB">B</span> 避人耳目（偷紅色不死鳥）</summary>
 <img class="shot" loading="lazy" src="img/unwanted-attention.webp" alt="避人耳目：扣押場">
 <p class="cap">漢姆萊特扣押場，紅色不死鳥掛喺拖車後面。圖片：GTA Boss</p>
 <p>卡爾喺蘭托礁島北岸沙灘等。去扣押場翻圍欄，喺拖車後面解開不死鳥，揸去大門等開閘。之後去修車廠換色，再停入布萊恩車庫。儲藏室有 $150。最後換帽同眼鏡再加買衫，甩警察特徵。</p>
 </details>
 
-<details>
-<summary>暢通管道（曼蒂租金＋3 支雪茄）</summary>
+<details data-p="B">
+<summary><span class="pri pB">B</span> 暢通管道（曼蒂租金＋3 支雪茄）</summary>
 <img class="shot" loading="lazy" src="img/pipework.webp" alt="暢通管道：曼蒂屋企">
 <p class="cap">離開前記得執曼蒂丟出街嘅雪茄。圖片：GTA Boss</p>
 <p>跟曼蒂入房，浴室地板拎吸盤，廚房用右菇通渠，再撳 R2 用扳手。離開時曼蒂會丟煙盒出街，執 3 支 Macizo 雪茄。食一支加專注但扣血。</p>
 </details>
 
-<details>
-<summary>嘿，阿諾！（追車）</summary>
+<details data-p="B">
+<summary><span class="pri pB">B</span> 嘿，阿諾！（追車）</summary>
 <img class="shot" loading="lazy" src="img/hey-arnold.webp" alt="嘿，阿諾：碼頭">
 <p class="cap">阿諾最後會喺碼頭投降。圖片：GTA Boss</p>
 <p>布萊恩約去南邊有撞球枱嘅酒吧，開佢架車去酒舖接卡爾，再去雷達站。阿諾走，追佢，過橋要衝斜坡。最後佢投降，可以放或者殺，兩種布萊恩都接受。</p>
 </details>
 
-<details>
-<summary>島之夢（肯頓潛水）</summary>
+<details data-p="A">
+<summary><span class="pri pA">A</span> 島之夢（肯頓潛水）</summary>
 <img class="shot" loading="lazy" src="img/island-dreams.webp" alt="島之夢：沉船潛水">
 <p class="cap">船尾拎黃色水肺裝備。圖片：GTA Boss</p>
 <p>開船去標記，船尾拎水肺，R1 下潛。用金屬探測器搵三件寶物，救被鐵柵壓住嘅多布斯，回程有鯊魚，用魚叉射兩次。報酬 $400。</p>
 </details>
 
-<details>
-<summary>風生水起（同卡爾搬傢俬）</summary>
+<details data-p="B">
+<summary><span class="pri pB">B</span> 風生水起（同卡爾搬傢俬）</summary>
 <img class="shot" loading="lazy" src="img/feng-shui.webp" alt="風生水起：客廳">
 <p class="cap">搬電視、小枱、沙發、扶手椅。圖片：GTA Boss</p>
 <p>同卡爾坐沙發，搬四件傢俬。有兩個小遊戲，輸贏唔影響。之後隔日早上監獄打電話，開始「歸家」之前嘅準備期。</p>
 </details>
 
-<details>
-<summary>歸家（接露西亞，五件事檢查）</summary>
+<details data-p="S">
+<summary><span class="pri pS">S</span> 歸家（接露西亞，五件事檢查）</summary>
 <img class="shot" loading="lazy" src="img/coming-home.webp" alt="歸家：監獄">
 <p class="cap">去監獄接露西亞之前，五件事同修屋四項要完成。圖片：GTA Boss</p>
 <p><b>五件事：</b>採買雜貨、買花、買項鍊 $475、剪髮、拎安蒂俾嘅衫。<b>修屋四項：</b>樓梯、屋頂、欄杆、睡房牆。全部喺「歸家」開始前做，做完關係由「瘋狂熱戀」起步。</p>
