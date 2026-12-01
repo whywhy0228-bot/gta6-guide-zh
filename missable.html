@@ -37,7 +37,7 @@
   border-radius:12px;padding:12px 14px;margin:14px 0;font-weight:800;font-size:14px}
 .dcheck input{width:21px;height:21px;accent-color:#4ade80}
 .dnav{display:flex;gap:10px;margin:16px 0 90px}
-.dnav a{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;
+.dnav a{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;
   text-decoration:none;color:var(--txt);font-size:13px;font-weight:700;text-align:center}
 .dlink{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;
   text-decoration:none;color:var(--cyan);font-weight:800;font-size:14px;margin:10px 0}
@@ -109,8 +109,8 @@ function render(){
   <label class="dcheck"><input type="checkbox" data-k="${it.k}" id="dk"> 我拎咗／搞掂咗</label>
 
   <div class="dnav">
-    ${prev ? `<a href="missable.html?id=${prev.id}">← ${prev.name.slice(0,9)}</a>` : '<a href="missables.html">← 清單</a>'}
-    ${next ? `<a href="missable.html?id=${next.id}">${next.name.slice(0,9)} →</a>` : '<a href="missables.html">返清單 →</a>'}
+    ${prev ? `<a href="missable.html?id=${prev.id}">← ${prev.name}</a>` : '<a href="missables.html">← 清單</a>'}
+    ${next ? `<a href="missable.html?id=${next.id}">${next.name} →</a>` : '<a href="missables.html">返清單 →</a>'}
   </div>`;
 
   // 同步勾選狀態
