@@ -3,135 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>GTA 6 攻略懶人包．第一章蘭托礁島</title>
+<title>GTA 6 懶人包｜繁中攻略</title>
 <meta name="theme-color" content="#0b0d13">
-<link rel="stylesheet" href="style.css?v=2">
+<meta name="description" content="GTA 6 繁體中文懶人包。揀你玩到邊一章，死線前必拎嘅武器道具一眼睇晒，再撳入去睇逐關攻略同圖。">
+<link rel="stylesheet" href="style.css?v=3">
+<style>
+.hero2{padding:24px 0 10px}
+.hero2 h1{font-size:32px;line-height:1.2;margin:8px 0 10px}
+.hero2 p{margin:0;color:var(--dim);font-size:15px;line-height:1.55}
+.ask{font-size:12.5px;letter-spacing:.16em;color:var(--pink);font-weight:800;margin:24px 0 10px}
+.path{display:flex;flex-direction:column;gap:13px}
+.step{display:block;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:18px;padding:15px 15px 12px;text-decoration:none;color:inherit;position:relative}
+.step.cur{border-color:var(--pink);box-shadow:0 10px 30px -16px rgba(255,61,129,.7)}
+.steph{display:flex;align-items:center;gap:11px}
+.num{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;
+  background:#242b3d;color:var(--dim);font-size:15px}
+.step.cur .num{background:linear-gradient(135deg,#ff3d81,#ff7a4d);color:#12141c}
+.steph b{display:block;font-size:17.5px}
+.steph .sm{display:block;font-size:12px;color:var(--dim2);margin-top:2px}
+.arr{margin-left:auto;color:var(--dim2);font-size:20px;padding-right:2px}
+.now{position:absolute;top:13px;right:13px;font-size:10px;font-weight:800;letter-spacing:.1em;
+  background:var(--pink);color:#12141c;padding:3px 7px;border-radius:6px}
+.dl{margin-top:11px;font-size:12.5px;color:var(--gold);font-weight:700;line-height:1.4}
+.grab{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
+.grab li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45}
+.grab li .pri{flex:0 0 auto;margin-top:1px}
+.grab .where{color:var(--dim2);font-size:12.5px}
+.grab b{font-weight:600}
+.more{margin-top:10px;font-size:12px;color:var(--dim2);border-top:1px dashed var(--line);padding-top:8px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;text-decoration:none;color:inherit}
+.q b{display:block;font-size:14.5px}
+.q span{display:block;font-size:11.5px;color:var(--dim2);margin-top:3px;line-height:1.4}
+.tip{margin-top:16px;font-size:12.5px;color:var(--dim2);line-height:1.6;border-left:2px solid var(--line);padding-left:10px}
+</style>
 </head>
 <body>
 <div class="wrap">
-<header class="top">
-  <div class="kicker">Grand Theft Auto VI．繁體中文版</div>
-  <h1>罪惡市生存手冊</h1>
-  <p class="sub">由你而家嘅進度開始寫。第一章「宛如樂園」，蘭托礁島。</p>
-</header>
 
-<div class="hero">
-  <img src="img/find-donnies-package.webp" alt="幫唐尼收拾善後：沼澤釣魚點同高腳小屋">
-  <div class="ov"><b>你而家嘅任務：幫唐尼收拾善後</b><div class="small">地圖卡顯示「唐尼的包裹」／DONNIE'S DROP</div></div>
+<div class="hero2">
+  <div class="kicker">繁體中文版．罪惡市生存手冊</div>
+  <h1>GTA 6 懶人包</h1>
+  <p>你玩到邊，就由邊度開始。每章先睇「死線前必拎」，撳入去先睇逐關攻略同圖。</p>
 </div>
 
-<h2><span class="bar"></span>你而家喺邊</h2>
-<div class="card hot">
-  <dl class="kv">
-    <dt>任務</dt><dd>幫唐尼收拾善後（地圖：唐尼的包裹）</dd>
-    <dt>角色</dt><dd>傑森</dd>
-    <dt>位置</dt><dd>漢姆萊特西南沼澤，釣魚點同下游高腳小屋</dd>
-    <dt>觸發</dt><dd>完成「歸家」之後，隔日早上唐尼打電話；地圖「賺錢」分類出現「唐尼的包裹」</dd>
-    <dt>報酬</dt><dd>拎包即時 +$200 現金；送貨約 $600，之後去屋企門口信箱拎</dd>
-  </dl>
-  <div class="step"><div class="n">1</div><div class="b"><b>用專注搵訊號</b>同釣客傾完，按住 L3＋R3 開專注，白色圈會指出聲音來源，行過去調查。包裝紙喺度，貨已經冇咗。</div></div>
-  <div class="step"><div class="n">2</div><div class="b"><b>上船順流去小屋</b>釣客話有人搬去下游。坐釣魚點隻小船，或者沿河邊行，目標係有碼頭嘅茅頂高腳屋。</div></div>
-  <div class="step"><div class="n">3</div><div class="b"><b>清三個獵魚王幫</b>一定會開打，冇得談。入屋喺窗下面嘅冰箱／保溫箱拎「半磚古柯鹼」。</div></div>
-  <div class="step"><div class="n">4</div><div class="b"><b>離場有增援</b>出門口會有坐船嚟嘅幫派。可以坐佢哋架快艇走，直接揸去蘭托礁島。</div></div>
-  <div class="step"><div class="n">5</div><div class="b"><b>送去唐尼拖車</b>認住美人魚加紫章魚塗裝嘅拖車，貨放車尾個大木箱，撳「存放毒品」。</div></div>
-  <div class="step"><div class="n">6</div><div class="b"><b>收工</b>傑森會傳短訊俾唐尼。錢唔會即刻到手，記得返屋企信箱睇。</div></div>
-  <p class="note">搬貨途中死咗會跌袋，建議清完場先執，或者執完即刻上船走。</p>
+<div class="ask">你而家喺邊一章？</div>
+<div class="path">
+
+  <a class="step cur" href="ch1.html">
+    <div class="now">你而家喺度</div>
+    <div class="steph"><div class="num">1</div><div><b>蘭托礁島</b><span class="sm">序章 → 出院時間．22 個主線</span></div><div class="arr">›</div></div>
+    <div class="dl">⏱ 死線：「遊客陷阱」一入就冇得返轉頭</div>
+    <ul class="grab">
+      <li><span class="pri pS">S</span><div><b>唐尼 .38</b> <span class="where">「阿唐的消失」車尾箱，燒車前</span></div></li>
+      <li><span class="pri pS">S</span><div><b>家庭儲蓄 $5,000</b> <span class="where">唯一唔會被清走嘅錢</span></div></li>
+      <li><span class="pri pS">S</span><div><b>「重新整頓」後手動存檔</b> <span class="where">返第一章唯一方法</span></div></li>
+      <li><span class="pri pA">A</span><div><b>黑蛾幫 VF-G1</b> <span class="where">華森灣安全屋，保險箱 1819</span></div></li>
+    </ul>
+    <div class="more">仲有 3 件易漏：太陽眼鏡、船錨 T-shirt、安蒂外套　睇全章 ›</div>
+  </a>
+
+  <a class="step" href="ch2.html">
+    <div class="steph"><div class="num">2</div><div><b>蓋爾霍恩港</b><span class="sm">袋子裡裝什麼？→ 辦理退房．27 項</span></div><div class="arr">›</div></div>
+    <div class="dl">⏱ 死線：「辦理退房」要 $15,000，過咗就冇初星汽車旅館</div>
+    <ul class="grab">
+      <li><span class="pri pS">S</span><div><b>摩西開檔</b> <span class="where">開賣車生意，之後收入來源</span></div></li>
+      <li><span class="pri pS">S</span><div><b>老兵打獵獨特步槍</b> <span class="where">限傑森，一次性</span></div></li>
+      <li><span class="pri pS">S</span><div><b>午後歡豔 $10,000</b> <span class="where">本章最大一筆</span></div></li>
+      <li><span class="pri pA">A</span><div><b>霸道保齡球館獨特霰彈</b> <span class="where">選做，遲咗會關</span></div></li>
+    </ul>
+    <div class="more">支線幾時關、錢點樣收盡　睇全章 ›</div>
+  </a>
+
+  <a class="step" href="ch3.html">
+    <div class="steph"><div class="num">3</div><div><b>罪惡市</b><span class="sm">歡迎來到罪惡市 → 搶劫販毒集團．38 項</span></div><div class="arr">›</div></div>
+    <div class="dl">⏱ 死線：章末「搶劫販毒集團」，之前清晒珠寶店同車</div>
+    <ul class="grab">
+      <li><span class="pri pS">S</span><div><b>凡妮莎粉紅 Growler</b> <span class="where">灣濱公寓 201，車庫碼 92665</span></div></li>
+      <li><span class="pri pS">S</span><div><b>安全詞／失落環節手槍</b> <span class="where">兩把任務限定</span></div></li>
+      <li><span class="pri pS">S</span><div><b>複製鑰匙 $21,250</b> <span class="where">開記號鈔票</span></div></li>
+      <li><span class="pri pA">A</span><div><b>亞斯馬尼珠寶差事</b> <span class="where">三間店，$10,000–25,000</span></div></li>
+    </ul>
+    <div class="more">三間珠寶店次序、車庫密碼　睇全章 ›</div>
+  </a>
+
+  <a class="step" href="ch4.html">
+    <div class="steph"><div class="num">4</div><div><b>Y 飯店</b><span class="sm">海洋沙灘 → 從零開始．39 項</span></div><div class="arr">›</div></div>
+    <div class="dl">⏱ 死線：「日落」直入第五章，之前清晒金庫同支線</div>
+    <ul class="grab">
+      <li><span class="pri pS">S</span><div><b>那裡才有錢… $205,000</b> <span class="where">機場金庫，選做但必做</span></div></li>
+      <li><span class="pri pS">S</span><div><b>輕兒易舉</b> <span class="where">唔做會卡住主線</span></div></li>
+      <li><span class="pri pS">S</span><div><b>增肌特訓</b> <span class="where">限露西亞，有永久選擇</span></div></li>
+      <li><span class="pri pA">A</span><div><b>爛駕駛！／終極狂歡</b> <span class="where">限時同一次性</span></div></li>
+    </ul>
+    <div class="more">付款時序、金庫入口　睇全章 ›</div>
+  </a>
+
+  <a class="step" href="ch5.html">
+    <div class="steph"><div class="num">5</div><div><b>結局</b><span class="sm">有機可乘 → 長路將盡．10 項</span></div><div class="arr">›</div></div>
+    <div class="dl">⏱ 死線：「保護性拘留」係最終點，入去前存檔</div>
+    <ul class="grab">
+      <li><span class="pri pS">S</span><div><b>先匯 $150,000 俾亞伯</b> <span class="where">唔夠錢就搶金庫</span></div></li>
+      <li><span class="pri pS">S</span><div><b>「未竟事業」前轉錢入家庭儲蓄</b> <span class="where">之後帳戶外現金會清</span></div></li>
+      <li><span class="pri pS">S</span><div><b>入亞伯辦公室前手動存檔</b> <span class="where">睇另一個結局用</span></div></li>
+    </ul>
+    <div class="more">結局三個條件、通關之後　睇全章 ›</div>
+  </a>
+
 </div>
 
-<h2><span class="bar"></span>跟住會彈出嚟嘅三樣嘢</h2>
-<div class="grid two">
-  <div class="card tight"><span class="tag cy">主線</span><h3 style="margin:8px 0 4px">元交</h3><p class="small" style="margin:0">露西亞打電話叫你去全福銀行開戶。地圖標「開設銀行帳戶」。開完之後現金可以存，死咗都唔會蝕太多。</p></div>
-  <div class="card tight"><span class="tag gd">支線．可錯過</span><h3 style="margin:8px 0 4px">找到遺失的毒品</h3><p class="small" style="margin:0">四區八包，散喺大草澤。賣俾唐尼 $3,400，賣俾布萊恩 $2,720。最好喺「萬裡無雲」之前做完同賣完。</p></div>
-  <div class="card tight"><span class="tag cy">主線</span><h3 style="margin:8px 0 4px">實地行動</h3><p class="small" style="margin:0">碼頭搵布萊恩，之後同露西亞飛去包坎灣。做完之後隔日早上有第一次冥想，第一章限定。</p></div>
+<div class="ask">要搵嘢？</div>
+<div class="quick">
+  <a class="q" href="weapons.html"><b>✦ 金色武器</b><span>36 把，撳入去睇位置同值唔值</span></a>
+  <a class="q" href="vehicles.html"><b>▣ 稀有載具</b><span>14 架，報酬同死線</span></a>
+  <a class="q" href="missables.html"><b>⚠ 易漏清單</b><span>四個不可回頭點</span></a>
+  <a class="q" href="money.html"><b>$ 賺錢路線</b><span>邊章賺得最多</span></a>
 </div>
 
-<h2><span class="bar"></span>第一章死線清單</h2>
-<div class="card">
-  <p class="small" style="margin-top:0">第一章嘅不可回頭點係「遊客陷阱」。開始之後連跑三個任務入第二章，中間冇自由漫遊，傑森屋企同身上現金都會冇。以下逐項打勾，做完先開始「遊客陷阱」。</p>
-  <div data-prog="ch1"></div>
-  <div class="check"><input type="checkbox" data-k="ch1:shirley" id="c1"><label for="c1"><b>雪莉的蘭姆酒＋偷走代步車</b><br><span class="small">「暢通管道」期間雪莉會叫住你。兩件都要喺「遊客陷阱」前完成。</span></label></div>
-  <div class="check"><input type="checkbox" data-k="ch1:lostdrugs" id="c2"><label for="c2"><b>找到遺失的毒品，賣俾唐尼</b><br><span class="small">四區八包。唐尼收貨點有機會喺「萬裡無雲」後關閉，只淨低布萊恩，差 $680。</span></label></div>
-  <div class="check"><input type="checkbox" data-k="ch1:donnielost" id="c3"><label for="c3"><b>唐尼遺失的毒品</b><br><span class="small">「身陷沼澤」後解鎖。要搭船出海，喺沉船尾艙拎，交布萊恩倉庫 $1,200。</span></label></div>
-  <div class="check"><input type="checkbox" data-k="ch1:necklace" id="c4"><label for="c4"><b>露西亞的項鍊 $475</b><br><span class="small">「風生水起」後，海妖寶箱珠寶店（蘭托礁島西南）。死線係「歸家」開始。</span></label></div>
-  <div class="check"><input type="checkbox" data-k="ch1:homecoming" id="c5"><label for="c5"><b>返家五件事＋修屋四項</b><br><span class="small">雜貨、花、項鍊、剪髮、安蒂嘅衫；屋企樓梯、屋頂、欄杆、睡房牆。全部要喺「歸家」前做完。</span></label></div>
-  <div class="check"><input type="checkbox" data-k="ch1:donshades" id="c6"><label for="c6"><b>唐尼嘅飛行員太陽眼鏡</b><br><span class="small">「阿唐的消失」屋內浴室層架。打架時有機會跌落地，記得執返，之後去衣櫃認領。</span></label></div>
-  <div class="check"><input type="checkbox" data-k="ch1:dongun" id="c7"><label for="c7"><b>唐尼的霍克與立德 .38（易漏武器）</b><br><span class="small">同一任務，紅色 '85 Blista 後備箱。燒車或者沉車之前一定要開箱拎。</span></label></div>
-  <div class="check"><input type="checkbox" data-k="ch1:luciashades" id="c8"><label for="c8"><b>露西亞嘅太陽眼鏡</b><br><span class="small">「一日解放」遊艇中層，樓梯口一對情侶送。</span></label></div>
-  <div class="check"><input type="checkbox" data-k="ch1:ringbell" id="c9"><label for="c9"><b>鏽蝕船錨 T-shirt＋帽</b><br><span class="small">只喺「身陷沼澤」開頭、卡爾傳短訊嗰刻做「Ring the Bell!」，要載卡爾返屋企。</span></label></div>
-  <div class="check"><input type="checkbox" data-k="ch1:andy" id="c10"><label for="c10"><b>安蒂嘅外套</b><br><span class="small">「溫暖的家」逃離時打電話叫安蒂接，潛行到佢車度，被發現就冇。</span></label></div>
-  <div class="check"><input type="checkbox" data-k="ch1:meditate" id="c11"><label for="c11"><b>第一次冥想</b><br><span class="small">「實地行動」後隔日早上，廚房搵露西亞，跟佢出露台。唔影響獎盃，但加專注。</span></label></div>
-  <div class="check"><input type="checkbox" data-k="ch1:magazines" id="c12"><label for="c12"><b>傑森屋五本雜誌</b><br><span class="small">床頭、客廳兩本、後甲板、屋下工具棚。工具棚嗰本《Off the Hook》會開五個釣魚點。</span></label></div>
-  <div class="check"><input type="checkbox" data-k="ch1:savings" id="c13"><label for="c13"><b>家庭儲蓄入 $5,000</b><br><span class="small">第一章上限就係 $5,000。地板藏錢、支票戶口、身上現金都會清，只有家庭儲蓄留得低。</span></label></div>
-  <div class="check"><input type="checkbox" data-k="ch1:save" id="c14"><label for="c14"><b>「重新整頓」之後手動存檔</b><br><span class="small">遊戲冇任務重玩，呢個 save 係你唯一返得去第一章自由漫遊嘅方法。</span></label></div>
-</div>
+<div class="tip">你而家玩到「賺錢」同「找到唐尼的包裹」，即第一章中後段。建議次序：先做「重新整頓」存檔 → 補齊上面三件 S 級 → 檢查易漏清單 → 最後先入「遊客陷阱」。</div>
 
-<h2><span class="bar"></span>第一章主線時間軸</h2>
-<div class="card">
-  <p class="small" style="margin-top:0">任務名用繁體中文版；部分任務會同時開放，次序可以唔同。打勾代表做完。</p>
-  <div class="check"><input type="checkbox" data-k="tl:1" id="t1"><label for="t1"><b>出門獵魚</b> <span class="small">序章後自動開始，開放世界</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:2" id="t2"><label for="t2"><b>整裝待發</b> <span class="small">去武裝國度買槍</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:3" id="t3"><label for="t3"><b>實驗室費用</b> <span class="small">幫布萊恩收租，儲藏室 0420</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:4" id="t4"><label for="t4"><b>只是小擦傷</b> <span class="small">免費修車＋重新噴漆</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:5" id="t5"><label for="t5"><b>避人耳目</b> <span class="small">同卡爾去扣押場偷不死鳥</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:6" id="t6"><label for="t6"><b>暢通管道</b> <span class="small">曼蒂租金，出門執 3 支雪茄</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:7" id="t7"><label for="t7"><b>嘿，阿諾！</b> <span class="small">追車，可以放佢走</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:8" id="t8"><label for="t8"><b>島之夢</b> <span class="small">肯頓潛水，之後開寶藏支線</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:9" id="t9"><label for="t9"><b>風生水起</b> <span class="small">同卡爾搬傢俬</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:10" id="t10"><label for="t10"><b>歸家</b> <span class="small">接露西亞出獄，之前做完五件事</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:11" id="t11"><label for="t11"><b>幫唐尼收拾善後</b> <span class="small">你而家喺呢度</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:12" id="t12"><label for="t12"><b>元交</b> <span class="small">開銀行戶口</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:13" id="t13"><label for="t13"><b>實地行動</b> <span class="small">洗船、水上飛機運貨</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:14" id="t14"><label for="t14"><b>萬裡無雲</b> <span class="small">幫唐尼飛，救佢出埋伏</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:15" id="t15"><label for="t15"><b>打造新生活</b> <span class="small">同露西亞砌茶几</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:16" id="t16"><label for="t16"><b>一日解放</b> <span class="small">遊艇派對，拎太陽眼鏡</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:17" id="t17"><label for="t17"><b>身陷沼澤</b> <span class="small">開頭做 Ring the Bell!</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:18" id="t18"><label for="t18"><b>阿唐的消失</b> <span class="small">拎太陽眼鏡同 .38</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:19" id="t19"><label for="t19"><b>重新整頓</b> <span class="small">同卡爾釣魚，之後存檔</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:20" id="t20"><label for="t20"><b>遊客陷阱</b> <span class="tag rd">第一章死線</span> <span class="small">沙灘搵露西亞開始</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:21" id="t21"><label for="t21"><b>溫暖的家</b> <span class="small">叫安蒂接走，拎外套</span></label></div>
-  <div class="check"><input type="checkbox" data-k="tl:22" id="t22"><label for="t22"><b>出院時間</b> <span class="small">醫院打到上救護車，入第二章</span></label></div>
-</div>
-
-<h2><span class="bar"></span>全五章攻略</h2>
-<div class="card">
-  <p class="small" style="margin-top:0">每章都有逐個任務、觸發條件、步驟、易漏位，全部標埋優先級（S 必做、A 推薦、B 有時間、C 可跳）。</p>
-  <div class="switch" style="margin:0">
-    <a href="ch1.html">一．蘭托礁島</a><a href="ch2.html">二．蓋爾霍恩港</a><a href="ch3.html">三．罪惡市</a><a href="ch4.html">四．Y 飯店</a><a href="ch5.html">五．結局</a>
-  </div>
-</div>
-
-<h2><span class="bar"></span>手冊入口</h2>
-<div class="grid two">
-  <a class="card tight" href="ch1.html"><span class="tag">攻略</span><h3 style="margin:8px 0 4px">第一章 逐個任務</h3><p class="small" style="margin:0">由你而家嘅任務，一路寫到「出院時間」。每關有圖、有觸發條件、有易漏位。</p></a>
-  <a class="card tight" href="missables.html"><span class="tag rd">易漏</span><h3 style="margin:8px 0 4px">全章節易漏物品</h3><p class="small" style="margin:0">第一到第五章，每件嘢幾時會消失、點拎、錯過咗會點。</p></a>
-  <a class="card tight" href="weapons.html"><span class="tag gd">金槍</span><h3 style="margin:8px 0 4px">金色武器圖鑑</h3><p class="small" style="margin:0">24 把獨特武器，分章節、位置、觸發條件，標明邊把會消失。</p></a>
-  <a class="card tight" href="money.html"><span class="tag gr">賺錢</span><h3 style="margin:8px 0 4px">賺錢路線</h3><p class="small" style="margin:0">由第一章最安全嘅潛水寶藏，到第四章一個金庫 $205,000。</p></a>
-  <a class="card tight" href="vehicles.html"><span class="tag cy">載具</span><h3 style="margin:8px 0 4px">免費車同稀有車</h3><p class="small" style="margin:0">凡妮莎粉紅 Growler、摩西六張偷車單、蘭迪願望清單。</p></a>
-  <a class="card tight" href="missables.html#ch2"><span class="tag">之後</span><h3 style="margin:8px 0 4px">第二至五章死線</h3><p class="small" style="margin:0">辦理退房、卡特爾搶劫、日落、亞伯，四個不可回頭點。</p></a>
-</div>
-
-<h2><span class="bar"></span>資料點樣核實</h2>
-<div class="card">
-  <p class="small" style="margin-top:0">下列每一項都對照過兩個以上來源，主要係 IGN、Eurogamer、PowerPyx、4Gamers、etalongame 繁中全流程、The Games Wiki、LootMapped、Beebom、GAME'NIR、openleonida。</p>
-  <ul class="small" style="margin-bottom:0">
-    <li>任務名同角色名用繁體中文版，對照英文原名。</li>
-    <li>有啲任務名攻略站寫法唔同，例如「幫唐尼收拾善後」有站叫「清理唐尼的事」，地圖卡寫「唐尼的包裹」，我三個名都列出嚟。</li>
-    <li>攻略站講法有出入嘅數字，我會直接寫「兩個講法」，唔會自己揀一個當真。</li>
-    <li>密碼類會分開「任務固定密碼」同「商店隨機密碼」，後者網上嘅萬用碼冇用。</li>
-  </ul>
-</div>
-
-<footer>GTA 6 攻略懶人包．資料更新 2026-12-01<br>遊戲版本 1.0 首發，之後 patch 有機會改動。圖片來源：GTA Boss 攻略截圖。</footer>
+<footer>任務名用繁體中文版<br>交叉核對：EtalonGame、Sixth Star、TheGamesWiki、GTABoss</footer>
 </div>
 
 <nav class="bot">
   <a href="index.html" class="on"><span class="ic">◉</span>首頁</a>
-  <a href="ch1.html"><span class="ic">▤</span>第一章</a>
+  <a href="ch1.html"><span class="ic">▤</span>攻略</a>
   <a href="missables.html"><span class="ic">⚠</span>易漏</a>
   <a href="weapons.html"><span class="ic">✦</span>金槍</a>
   <a href="money.html"><span class="ic">$</span>賺錢</a>
   <a href="vehicles.html"><span class="ic">▣</span>載具</a>
 </nav>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
