@@ -107,7 +107,7 @@ function renderDetail(){
     <div class="hero2"><div class="big">${d.icon || (isW?'🔫':'🚗')}</div>
       <div><h1 style="margin:0 0 4px;font-size:26px">${esc(d.name)}</h1>
       <p class="sub" style="font-size:14px;margin:0">${esc(d.en||'')}</p></div></div>
-    ${d.img?`<img class="shot" loading="lazy" src="img/${d.img}" alt="${esc(d.name)}">`:''}
+    ${d.img?`<img class="shot" loading="lazy" src="img/${d.img}" alt="${esc(d.name)}">`:`<div class="noimg"><b>未有可信實機圖</b><span>呢架車／呢把槍網上未有可核實嘅官方圖，位置睇下面步驟同地圖。</span></div>`}
     <div class="card"><dl class="kv2">${rows}</dl>
       <p class="verdict">${esc(d.why)}</p></div>
     <h2><span class="bar"></span>點樣拎</h2>
