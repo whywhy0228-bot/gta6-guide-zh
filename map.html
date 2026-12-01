@@ -139,7 +139,7 @@ function draw(filter){
     const ring = Math.floor(n/6);
     const r = 22 + ring*34;
     const a = (n%6)/6*6.28318 + ring*0.9;
-    const x = zone[0] + Math.cos(a)*r, y = zone[1] + Math.sin(a)*r;
+    const x = zone[0] + Math.cos(a)*r, y = zone[1] + 30 + Math.sin(a)*r;
     const g = document.createElementNS('http://www.w3.org/2000/svg','g');
     g.setAttribute('class','pin '+(it.pri==='S'?'pS':''));
     g.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`);
