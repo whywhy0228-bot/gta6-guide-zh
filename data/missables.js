@@ -59,7 +59,7 @@ window.MISSABLES = [
   '有咩漏咗，讀返呢個檔補。'],
  note:'GTA 6 冇任務重播、冇 NG+。手動存檔係唯一保險。'},
 
-{id:'jason-magazines', zone:'蘭托礁島', ch:1, pri:2, loss:'no', k:'ms1:k',
+{id:'jason-magazines', img:'ms2-jason-magazines.jpg', zone:'蘭托礁島', ch:1, pri:2, loss:'no', k:'ms1:k',
  name:'傑森屋五本雜誌', mission:'（自由漫遊，屋企）', missionId:null,
  deadline:'「遊客陷阱」之後屋企永久關閉',
  where:'傑森屋內外五個位',
@@ -79,7 +79,7 @@ window.MISSABLES = [
   {t:'Off the Hook',d:'屋底工具棚。讀完開五個釣魚點。'}],
  note:'呢五本最容易漏，因為唔喺任務入面，冇提示。'},
 
-{id:'lucy-necklace', zone:'蘭托礁島', ch:1, pri:2, loss:'no', k:'ms1:d',
+{id:'lucy-necklace', img:'ms2-lucy-necklace.jpg', zone:'蘭托礁島', ch:1, pri:2, loss:'no', k:'ms1:d',
  name:'露西亞嘅項鍊 $475', mission:'風生水起', missionId:'ch1m20',
  deadline:'「歸家」開始',
  where:'海妖寶箱珠寶店（Siren’s Chest）',
@@ -105,7 +105,7 @@ window.MISSABLES = [
   '全部做完先開始「歸家」。'],
  note:'關係值會直接影響後期對話，唔止數值。'},
 
-{id:'lost-drugs', zone:'佩利肯谷', ch:1, pri:2, loss:'maybe', k:'ms1:b',
+{id:'lost-drugs', img:'ms2-lost-drugs.jpg', zone:'佩利肯谷', ch:1, pri:2, loss:'maybe', k:'ms1:b',
  name:'找到遺失的毒品（八包）', mission:'（元交之後短訊）', missionId:null,
  deadline:'唐尼收貨點有機會喺「萬裡無雲」之後關',
  where:'地圖四個區域',
@@ -133,7 +133,7 @@ window.MISSABLES = [
   '上水之後直接去布萊恩倉庫交貨，$1,200。'],
  note:'要搭船先到，唔好行岸邊。'},
 
-{id:'sherry-rum', zone:'蘭托礁島', ch:1, pri:2, loss:'maybe', k:'ms1:a',
+{id:'sherry-rum', img:'ms2-sherry-rum.jpg', zone:'蘭托礁島', ch:1, pri:2, loss:'maybe', k:'ms1:a',
  name:'雪莉的蘭姆酒＋偷走代步車', mission:'暢通管道', missionId:'ch1m17',
  deadline:'「遊客陷阱」',
  where:'南邊三醺酒行；佩姬架速克達',
@@ -226,7 +226,7 @@ window.MISSABLES = [
   '做完先搬走。'],
  note:''},
 
-{id:'veteran-hunt', zone:'佩利肯谷', ch:2, pri:2, loss:'maybe', k:'ms2:g',
+{id:'veteran-hunt', img:'ms2-veteran-hunt.jpg', zone:'佩利肯谷', ch:2, pri:2, loss:'maybe', k:'ms2:g',
  name:'智殺 SM-69（老兵打獵）', mission:'老兵打獵', missionId:'ch2m24',
  deadline:'有章節限制',
  where:'布列特任務「老兵打獵」',
