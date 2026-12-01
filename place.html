@@ -41,6 +41,7 @@ h2.sec{font-size:15px;margin:20px 0 8px;color:var(--dim);letter-spacing:.04em}
 </nav>
 
 <script src="data/places.js?v=1"></script>
+<script src="data/zoneimg.js?v=1"></script>
 <script src="data/weapons.js?v=7"></script>
 <script src="data/vehicles.js?v=7"></script>
 <script src="data/missables.js?v=2"></script>
@@ -63,6 +64,7 @@ if (!it){
     <div class="pmeta"><span>${it.zone}</span><span>${it.type}</span></div>
   </div>
   <div class="pdesc">${it.desc}</div>
+  ${(window.ZONEIMG&&window.ZONEIMG[it.zone])?`<figure class="zfig"><img class="zimg" src="${window.ZONEIMG[it.zone]}" alt="${it.zone} 位置圖" loading="lazy"><figcaption class="zcap">官方地圖裁剪：紅圈係「${it.zone}」大約位置。</figcaption></figure>`:''}
   <a class="mapbtn" href="map.html?zone=${encodeURIComponent(it.zone)}">喺地圖睇「${it.zone}」 →</a>
   ${it.rel && it.rel.length ? `<h2 class="sec">呢度有咩</h2><div class="plist">${it.rel.map(r=>`<a href="${r.h}">${r.t}<span class="ar">›</span></a>`).join('')}</div>` : ''}
   <h2 class="sec">附近仲有咩</h2>

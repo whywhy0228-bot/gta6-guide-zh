@@ -4,158 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>地圖｜GTA 6 繁中攻略</title>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=14">
 <style>
-.mapbox{position:relative;margin:10px 0 16px;border-radius:18px;overflow:hidden;border:1px solid var(--line);
-  background:#06121b;touch-action:none;aspect-ratio:4/5;max-height:86vh;height:auto;min-height:380px}
-#stage{position:absolute;left:0;top:0;width:1200px;height:1500px;transform-origin:0 0}
-#stage svg{display:block;width:1200px;height:1500px}
-.toolbar{position:absolute;right:10px;bottom:12px;display:flex;flex-direction:column;gap:8px;z-index:5}
-.toolbar button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(22,26,37,.92);
-  color:var(--txt);font-size:18px;font-weight:900}
-.legend2{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim2);margin:8px 2px 0}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
-.searchbar{display:flex;gap:8px;margin:10px 0 0}
-.searchbar input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);
-  padding:11px 13px;font-size:14px}
-.sheet{position:fixed;left:0;right:0;bottom:0;transform:translateY(110%);transition:transform .22s ease;visibility:hidden;
-  z-index:60;background:var(--card);border-top:1px solid var(--line);max-height:62vh;overflow:auto;
+.mapbox{position:relative;margin:10px 0 14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:#0a1620;touch-action:none;height:min(64vh,calc(100vh - 330px));min-height:360px}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#stage img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.pins{position:absolute;inset:0}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;
+  border-radius:50%;font-weight:900;cursor:pointer;border:2px solid rgba(4,16,26,.9)}
+.pin.w{background:#ff3d81;color:#fff}
+.pin.v{background:#26e0d0;color:#052a26}
+.pin.shop{background:#ffc94d;color:#2a1e00}
+.pin.dead{box-shadow:0 0 0 4px rgba(255,59,48,.45),0 0 14px rgba(255,59,48,.6)}
+.pin .n{font-size:11px}
+.toolbar{position:absolute;right:9px;bottom:10px;display:flex;flex-direction:column;gap:7px;z-index:5}
+.toolbar button{width:44px;height:44px;border-radius:11px;border:1px solid var(--line);
+  background:rgba(18,22,32,.94);color:var(--txt);font-size:17px;font-weight:900}
+.credit{font-size:11px;color:var(--dim2);margin:6px 2px 0;line-height:1.5}
+.sheet{position:fixed;left:0;right:0;bottom:0;transform:translateY(112%);transition:transform .22s ease;visibility:hidden;
+  z-index:60;background:var(--card);border-top:1px solid var(--line);max-height:60vh;overflow:auto;
   padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
 .sheet.show{transform:translateY(0);visibility:visible}
 .sheet h3{margin:2px 0 10px;font-size:16px}
-.sheet .x{position:absolute;right:10px;top:6px;background:none;border:0;color:var(--dim2);font-size:24px}
-.row{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);color:var(--txt)}
+.sheet .x{position:absolute;right:12px;top:6px;background:none;border:0;color:var(--dim2);font-size:24px;min-width:44px;min-height:44px}
+.row{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line);color:var(--txt);min-height:52px}
 .row:last-child{border-bottom:0}
-.row .ic2{width:26px;text-align:center}
 .row .nm{flex:1;font-size:14px;font-weight:700}
 .row .wh{display:block;font-size:11.5px;color:var(--dim2);font-weight:400;margin-top:2px}
-.row .ar{color:var(--dim2)}
-.cl{cursor:pointer}
-.cl circle{stroke:#04101a;stroke-width:2.5}
-.cl text{font-size:22px;font-weight:900;fill:#04101a;pointer-events:none}
-.cl .lbl{fill:#dbe6f0;font-size:12px;font-weight:800;paint-order:stroke;stroke:#06121b;stroke-width:3.5}
+.searchbar{display:flex;gap:8px;margin:10px 0 0}
+.searchbar input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);
+  padding:12px 13px;font-size:14px;min-height:46px}
 </style>
 </head>
 <body>
 <header class="top">
   <a class="back" href="index.html">← 返回</a>
-  <h1>Leonida 全境地圖</h1>
-  <p class="sub">全州五區。撳區睇有咩，雙指放大。</p>
+  <h1>Leonida 真實地圖</h1>
+  <p class="sub">官方 Leonida 地圖做底圖。撳釘睇該區有咩，雙指放大睇得到街名。</p>
 </header>
 
 <main>
   <div class="chips" id="filters">
-    <button class="chip on" data-f="all">全部</button>
-    <button class="chip" data-f="w">武器</button>
-    <button class="chip" data-f="v">載具</button>
-    <button class="chip" data-f="s">死線</button>
-    <button class="chip" data-f="shop">商店</button>
+    <div class="chip on" data-f="all">全部</div>
+    <div class="chip" data-f="w">武器</div>
+    <div class="chip" data-f="v">載具</div>
+    <div class="chip" data-f="s">死線</div>
+    <div class="chip" data-f="shop">商店</div>
   </div>
 
-  <div class="searchbar"><input id="q" placeholder="搵武器／載具名，例如 VF-G1、Growler"></div>
+  <div class="searchbar"><input id="q" placeholder="搵武器／載具／地點名"></div>
 
   <div class="mapbox" id="box">
     <div id="stage">
-      <svg viewBox="0 0 1200 1500" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#071d29"/><stop offset="1" stop-color="#03101a"/>
-          </linearGradient>
-          <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#1b3336"/><stop offset="1" stop-color="#12242a"/>
-          </linearGradient>
-          <linearGradient id="city" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#26343f"/><stop offset="1" stop-color="#1a252e"/>
-          </linearGradient>
-        </defs>
-
-        <rect width="1200" height="1500" fill="url(#sea)"/>
-        <g stroke="#0e2c3b" stroke-width="1.2" fill="none" opacity=".45">
-          <path d="M0,1290 C300,1250 620,1330 900,1290 C1050,1268 1140,1284 1200,1272"/>
-          <path d="M0,1380 C320,1340 660,1420 940,1380 C1080,1358 1150,1372 1200,1362"/>
-          <path d="M0,1450 C340,1414 700,1484 980,1448"/>
-        </g>
-
-        <!-- 大陸：Leonida 主體 -->
-        <path d="M470,150 C560,120 700,108 820,130 C930,150 1010,200 1046,290
-                 C1082,384 1064,470 1024,540 C986,606 940,660 916,730
-                 C892,802 900,880 872,946 C846,1008 790,1052 742,1104
-                 C694,1156 660,1214 620,1276 C584,1332 532,1352 484,1320
-                 C436,1288 418,1220 402,1152 C386,1084 352,1030 316,972
-                 C280,914 246,846 240,772 C234,690 262,614 296,548
-                 C332,478 336,410 350,340 C364,270 420,182 470,150 Z"
-              fill="url(#land)" stroke="#35626b" stroke-width="2.5"/>
-        <!-- 內陸湖 -->
-        <path d="M640,420 C700,404 756,420 770,462 C784,506 744,540 692,536 C640,532 606,500 610,462 C612,440 622,428 640,420 Z"
-              fill="#0b2a37" stroke="#2b5360" stroke-width="1.5"/>
-        <!-- 水庫 -->
-        <path d="M560,640 C596,630 622,644 622,668 C622,694 592,706 562,698 C534,690 530,662 542,650 C546,646 552,642 560,640 Z"
-              fill="#0b2a37" stroke="#2b5360" stroke-width="1.5"/>
-        <!-- 罪惡市群島 -->
-        <path d="M840,900 C900,878 962,890 984,930 C1006,972 976,1012 922,1016 C868,1020 828,992 824,952 C822,928 828,908 840,900 Z"
-              fill="url(#city)" stroke="#3f6f78" stroke-width="2"/>
-        <path d="M1000,880 C1044,868 1080,886 1084,918 C1088,952 1056,976 1016,970 C976,964 958,934 970,908 C974,896 984,886 1000,880 Z"
-              fill="url(#city)" stroke="#3f6f78" stroke-width="2"/>
-        <!-- 群島鏈 -->
-        <g fill="url(#land)" stroke="#35626b" stroke-width="2">
-          <path d="M470,1160 C516,1146 560,1158 566,1186 C572,1216 534,1236 492,1232 C450,1228 430,1200 442,1178 C448,1168 456,1164 470,1160 Z"/>
-          <path d="M400,1220 C444,1208 480,1222 484,1248 C488,1276 452,1294 414,1288 C376,1282 362,1254 374,1234 C380,1224 388,1224 400,1220 Z"/>
-          <path d="M330,1276 C372,1264 406,1278 410,1304 C414,1332 378,1350 342,1344 C306,1338 292,1310 302,1290 C308,1280 318,1280 330,1276 Z"/>
-          <path d="M262,1330 C302,1318 334,1332 338,1358 C342,1386 308,1402 274,1396 C240,1390 228,1362 238,1342 C244,1332 252,1332 262,1330 Z"/>
-          <path d="M196,1386 C232,1374 262,1388 264,1412 C266,1438 236,1452 206,1446 C176,1440 166,1414 176,1396 C180,1388 188,1388 196,1386 Z"/>
-          <path d="M132,1436 C164,1426 190,1440 192,1462 C194,1486 168,1498 142,1492 C116,1486 108,1462 116,1446 C120,1438 126,1438 132,1436 Z"/>
-          <path d="M372,1104 C408,1094 436,1106 438,1128 C440,1152 414,1164 386,1160 C358,1156 350,1132 358,1116 C362,1108 366,1108 372,1104 Z"/>
-        </g>
-
-        <!-- 公路 -->
-        <g fill="none" stroke="#46775f" stroke-width="3.4" stroke-linecap="round" opacity=".9">
-          <path d="M420,300 C470,470 480,640 520,800 C560,960 600,1090 640,1180"/>
-          <path d="M520,800 C620,780 740,760 840,780 C900,792 940,860 950,940"/>
-          <path d="M520,800 C480,900 460,1000 470,1120 C478,1200 500,1260 520,1300"/>
-          <path d="M940,940 C960,1010 960,1070 940,1120"/>
-        </g>
-
-        <!-- 區域名 -->
-        <g id="zlabels" font-size="30" font-weight="800" fill="#9fb8c9"
-           paint-order="stroke" stroke="#06121b" stroke-width="7">
-          <text x="1004" y="836">罪惡海灘</text>
-          <text x="872" y="878">罪惡市</text>
-          <text x="1064" y="1000">小古巴</text>
-          <text x="700" y="300">安柏希亞</text>
-          <text x="392" y="560">蓋爾霍恩港</text>
-          <text x="300" y="700">野豬角</text>
-          <text x="470" y="880">巴爾塞羅</text>
-          <text x="470" y="1040">南風</text>
-          <text x="612" y="880">佩利肯谷</text>
-          <text x="430" y="1130">華森灣</text>
-          <text x="500" y="1210">漢姆萊特</text>
-          <text x="316" y="1214">濕人灣</text>
-          <text x="286" y="1140">腹灣</text>
-          <text x="420" y="1104">山貓礁</text>
-          <text x="356" y="1330">蘭托礁島</text>
-          <text x="196" y="1330">許可礁島群</text>
-          <text x="150" y="1284">里克薩斯礁島</text>
-          <text x="118" y="1410">零英里</text>
-        </g>
-
-        <g id="clusters"></g>
-      </svg>
+      <img id="basemap" src="img/leonida-map.jpg" alt="Leonida 官方地圖" draggable="false">
+      <div class="pins" id="pins"></div>
     </div>
     <div class="toolbar">
       <button id="zin">＋</button><button id="zout">－</button><button id="zreset">⟲</button>
     </div>
   </div>
 
-  <div class="legend2">
-    <span><span class="dot" style="background:#ff3d81"></span>武器</span>
-    <span><span class="dot" style="background:#26e0d0"></span>載具</span>
-    <span><span class="dot" style="background:#ffc94d"></span>商店</span>
-    <span><span class="dot" style="background:#ff5a52"></span>死線</span>
+  <p class="credit">底圖：Rockstar Games「The Great State of Leonida」官方地圖海報。釘係按區擺放，唔係逐條街嘅精確座標；撳釘睇該區清單，再入詳情頁睇實圖。</p>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim2);margin:8px 2px 14px">
+    <span>● 武器</span><span>● 載具</span><span>● 商店</span><span>紅光＝有死線</span>
   </div>
 
-  <div class="card" style="margin-top:12px;margin-bottom:80px">
-    <b>範圍：</b>全 Leonida 五區（罪惡市、蓋爾霍恩港、巴爾塞羅、安柏希亞、群島）。位置去到區，唔係街口。<br>
-    <a href="verify.html">資料核實狀態</a>
+  <div class="card" style="margin-bottom:120px">
+    <b>範圍：</b>全 Leonida 五縣。位置去到區，唔係街口。
+    <br><a href="verify.html">資料核實狀態</a>
   </div>
 </main>
 
@@ -169,24 +87,18 @@
   <a href="index.html"><span class="ic">◉</span>首頁</a>
   <a href="ch1.html"><span class="ic">▤</span>攻略</a>
   <a href="map.html" class="on"><span class="ic">◈</span>地圖</a>
-  <a href="weapons.html"><span class="ic">✦</span>金槍</a>
   <a href="missables.html"><span class="ic">⚠</span>易漏</a>
-  <a href="vehicles.html"><span class="ic">▣</span>載具</a>
-  <a href="money.html"><span class="ic">$</span>賺錢</a>
+  <a href="weapons.html"><span class="ic">✦</span>武器</a>
 </nav>
 
-<script src="data/weapons.js?v=6"></script>
-<script src="data/vehicles.js?v=6"></script>
+<script src="data/weapons.js?v=8"></script>
+<script src="data/vehicles.js?v=8"></script>
+<script src="data/missables.js?v=3"></script>
+<script src="data/places.js?v=3"></script>
+<script src="data/zoneimg.js?v=2"></script>
 <script>
-const Z = {
-  "蘭托礁島":[356,1330], "蘭托礁島海岸":[300,1300], "漢姆萊特":[500,1210], "漢姆萊特沼澤":[452,1160],
-  "佩利肯谷":[612,880], "濕人灣":[316,1214], "腹灣":[286,1140], "華森灣":[430,1130],
-  "山貓礁":[420,1104], "山貓灣":[470,1084], "許可礁島群":[196,1330], "里克薩斯礁島":[150,1284],
-  "聖阿塔威海峽":[112,1444], "零英里":[118,1410], "巴爾塞羅":[470,880], "南風":[470,1040],
-  "蓋爾霍恩港":[392,560], "罪惡市":[880,860], "南區":[930,960], "小古巴":[1070,986],
-  "市中心":[962,880], "卡普里":[600,760], "其他":[700,1010], "摩西車庫":[660,700],
-  "安柏希亞":[700,300], "野豬角":[300,700], "罪惡海灘":[1004,836]
-};
+/* 區域錨點：百分比，對應 img/leonida-map.jpg */
+const Z = window.ZONEPOS || {"其他":[59.9,51.8]};
 const R = {
  "swamp-bait-akulus":"漢姆萊特沼澤","cruel-huntsman-sm69":"佩利肯谷","crabshack-vf5":"佩利肯谷",
  "kingfisher-w22":"濕人灣","kingfisher-laird350":"腹灣","donnie-hawk-laird38":"蘭托礁島",
@@ -198,11 +110,10 @@ const R = {
  "monty-1922":"華森灣","gil-kalinga50":"其他","francisco-lmg6":"罪惡市",
  "vanessa-growler":"罪惡市","black-moth-kamacho":"華森灣","nancys-crawler":"其他",
  "turbo-ruiner":"蘭托礁島","blazing-mallard":"山貓礁","gunrunner-kamacho":"巴爾塞羅",
- "driveshaft-journey":"華森灣","crawler82":"蓋爾霍恩港",
- "moses-crawler":"摩西車庫","moses-gift":"摩西車庫","dominator-highway":"蓋爾霍恩港",
- "nightblade":"其他","burmes":"其他","baja":"其他","puncture":"其他","hessler32":"其他",
- "yhotel-cars":"罪惡市","land-comet-s2":"罪惡市","enduro-crest":"蘭托礁島","ganado70":"蘭托礁島",
- "phoenix":"蘭托礁島",
+ "driveshaft-journey":"華森灣","crawler82":"蓋爾霍恩港","moses-crawler":"摩西車庫",
+ "moses-gift":"摩西車庫","dominator-highway":"蓋爾霍恩港","nightblade":"其他","burmes":"其他",
+ "baja":"其他","puncture":"其他","hessler32":"其他","yhotel-cars":"罪惡市","land-comet-s2":"罪惡市",
+ "enduro-crest":"蘭托礁島","ganado70":"蘭托礁島","phoenix":"蘭托礁島",
  "buy-wcr1":"南區","buy-es9":"漢姆萊特","buy-moreland850":"其他","buy-w10":"其他",
  "buy-woodland":"卡普里","buy-starspangled":"南區","buy-hind":"小古巴","buy-dq9":"南區",
  "buy-mustang357":"南區","buy-firebreak":"其他","buy-alphadrx":"市中心","buy-nightpower":"巴爾塞羅"
@@ -215,11 +126,9 @@ let items = [];
   where:v.where||'', pri:v.pri, href:'vehicle.html?id='+v.id}));
 items.forEach(i => i.zone = R[i.id] || '其他');
 
-const SVGNS = 'http://www.w3.org/2000/svg';
-const gEl = document.getElementById('clusters');
+const pinsEl = document.getElementById('pins');
 const sheet = document.getElementById('sheet');
 let filter = 'all', query = '';
-const COLOR = {w:'#ff3d81', v:'#26e0d0', shop:'#ffc94d'};
 
 function visible(it){
   if (filter === 's' ? it.pri !== 'S' : (filter !== 'all' && it.type !== filter)) return false;
@@ -228,53 +137,35 @@ function visible(it){
 }
 
 function render(){
-  gEl.innerHTML = '';
+  pinsEl.innerHTML = '';
   const groups = {};
   items.filter(visible).forEach(it => (groups[it.zone] = groups[it.zone] || []).push(it));
   Object.keys(groups).forEach(zone => {
     const list = groups[zone], a = Z[zone] || Z['其他'];
-    const hasS = list.some(i => i.pri === 'S');
     const counts = {w:0, v:0, shop:0};
     list.forEach(i => counts[i.type]++);
     const main = counts.w >= counts.v && counts.w >= counts.shop ? 'w' : (counts.v >= counts.shop ? 'v' : 'shop');
-    const r = 24 + Math.min(16, list.length * 2.2);
+    const hasS = list.some(i => i.pri === 'S');
+    const size = 26 + Math.min(12, list.length * 2);
 
-    const grp = document.createElementNS(SVGNS,'g');
-    grp.setAttribute('class','cl');
-    grp.setAttribute('transform','translate(' + a[0] + ',' + (a[1]-30) + ')');
-
-    const hit = document.createElementNS(SVGNS,'circle');
-    hit.setAttribute('r', String(r+22)); hit.setAttribute('fill','rgba(0,0,0,0)');
-    hit.setAttribute('pointer-events','all');
-    grp.appendChild(hit);
-
-    const halo = document.createElementNS(SVGNS,'circle');
-    halo.setAttribute('r', String(r+6));
-    halo.setAttribute('fill', hasS ? 'rgba(255,90,82,.22)' : 'rgba(255,255,255,.05)');
-    grp.appendChild(halo);
-
-    const c = document.createElementNS(SVGNS,'circle');
-    c.setAttribute('r', String(r)); c.setAttribute('fill', COLOR[main] || '#ff3d81');
-    grp.appendChild(c);
-
-    const t = document.createElementNS(SVGNS,'text');
-    t.setAttribute('text-anchor','middle'); t.setAttribute('dy','4');
-    t.textContent = list.length;
-    grp.appendChild(t);
-
-    grp.dataset.zone = zone;
-    gEl.appendChild(grp);
+    const el = document.createElement('div');
+    el.className = 'pin ' + main + (hasS ? ' dead' : '');
+    el.style.left = a[0] + '%';
+    el.style.top = a[1] + '%';
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.dataset.zone = zone;
+    el.innerHTML = '<span class="n">' + list.length + '</span>';
+    pinsEl.appendChild(el);
   });
 }
 
 function openSheet(zone, list){
   document.getElementById('sTitle').textContent = zone + '｜' + list.length + ' 項';
   document.getElementById('sList').innerHTML = list.map(i =>
-    '<a class="row" href="' + i.href + '">' +
-      '<span class="ic2">' + (i.type==='v'?'▣':i.type==='shop'?'$':'✦') + '</span>' +
-      '<span class="nm">' + i.name + (i.pri==='S'?' <span style="color:#ff5a52">S</span>':'') +
-        '<span class="wh">' + i.where + '</span></span>' +
-      '<span class="ar">›</span></a>').join('');
+    '<a class="row" href="' + i.href + '"><span class="nm">' + i.name +
+    (i.pri==='S'?' <span style="color:#ff5a52">S</span>':'') +
+    '<span class="wh">' + i.where + '</span></span><span style="color:var(--dim2)">›</span></a>').join('');
   sheet.classList.add('show');
 }
 document.getElementById('close').onclick = () => sheet.classList.remove('show');
@@ -287,24 +178,38 @@ document.getElementById('q').addEventListener('input', e => { query = e.target.v
 render();
 
 const stage = document.getElementById('stage'), box = document.getElementById('box');
+const img = document.getElementById('basemap');
 let s = 1, tx = 0, ty = 0, start = null, down = null, pinch = null;
-const W = 1200, H = 1500;
+
+function dims(){ return {w: img.clientWidth || 1095, h: img.clientHeight || 1500}; }
 function apply(){ stage.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')'; }
 function clamp(){
-  const bw = box.clientWidth, bh = box.clientHeight;
-  if (W*s > bw) tx = Math.min(0, Math.max(bw - W*s, tx));
-  if (H*s > bh) ty = Math.min(0, Math.max(bh - H*s, ty));
+  const d = dims(), bw = box.clientWidth, bh = box.clientHeight;
+  if (d.w*s > bw) tx = Math.min(0, Math.max(bw - d.w*s, tx)); else tx = (bw - d.w*s)/2;
+  if (d.h*s > bh) ty = Math.min(0, Math.max(bh - d.h*s, ty)); else ty = (bh - d.h*s)/2;
 }
 function fit(){
-  s = Math.min((box.clientWidth - 6) / W, (box.clientHeight - 6) / H);
-  tx = (box.clientWidth - W*s) / 2;
-  ty = (box.clientHeight - H*s) / 2;
+  const d = dims();
+  s = Math.min((box.clientWidth - 4) / d.w, (box.clientHeight - 4) / d.h);
+  tx = (box.clientWidth - d.w*s)/2;
+  ty = (box.clientHeight - d.h*s)/2;
   apply();
 }
+function focusZone(zone){
+  const d = dims(), a = Z[zone];
+  if (!a) return;
+  s = Math.max(1.2, Math.min(2.6, d.w / 520));
+  tx = box.clientWidth/2 - (a[0]/100)*d.w*s;
+  ty = box.clientHeight/2 - (a[1]/100)*d.h*s;
+  clamp(); apply();
+  const list = items.filter(i => i.zone === zone);
+  if (list.length) openSheet(zone, list);
+}
+
 box.addEventListener('pointerdown', e => {
-  const cl = e.target.closest && e.target.closest('.cl');
-  down = {x:e.clientX, y:e.clientY, zone: cl ? cl.dataset.zone : null};
-  if (cl || (e.target.closest && e.target.closest('.toolbar'))) return;
+  const pin = e.target.closest && e.target.closest('.pin');
+  down = {x:e.clientX, y:e.clientY, zone: pin ? pin.dataset.zone : null};
+  if (pin || (e.target.closest && e.target.closest('.toolbar'))) return;
   start = {x:e.clientX, y:e.clientY, tx:tx, ty:ty};
   box.setPointerCapture(e.pointerId);
 });
@@ -316,7 +221,7 @@ box.addEventListener('pointermove', e => {
 });
 box.addEventListener('pointerup', e => {
   const moved = down ? Math.hypot(e.clientX - down.x, e.clientY - down.y) : 99;
-  if (down && down.zone && moved < 14){
+  if (down && down.zone && moved < 16){
     const zone = down.zone;
     const list = items.filter(visible).filter(i => i.zone === zone);
     if (list.length) openSheet(zone, list);
@@ -334,30 +239,18 @@ box.addEventListener('touchmove', e => {
   if (e.touches.length === 2 && pinch){
     const a = e.touches[0], b = e.touches[1];
     const d = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
-    s = Math.min(3.2, Math.max(0.45, pinch.s * d / pinch.d));
+    s = Math.min(3.5, Math.max(0.6, pinch.s * d / pinch.d));
     clamp(); apply();
   }
 }, {passive:true});
 box.addEventListener('touchend', () => pinch = null);
-document.getElementById('zin').onclick = () => { s = Math.min(3.2, s*1.3); clamp(); apply(); };
-document.getElementById('zout').onclick = () => { s = Math.max(0.45, s/1.3); clamp(); apply(); };
-
-/* ?zone= 由地點／易漏頁跳入 */
-function focusZone(zone){
-  const a = Z[zone];
-  if (!a) return;
-  const target = 1.7;
-  s = target;
-  tx = box.clientWidth/2 - a[0]*s;
-  ty = box.clientHeight/2 - (a[1]-30)*s;
-  clamp(); apply();
-  const list = items.filter(i => i.zone === zone);
-  if (list.length) openSheet(zone, list);
-}
+document.getElementById('zin').onclick = () => { s = Math.min(3.5, s*1.35); clamp(); apply(); };
+document.getElementById('zout').onclick = () => { s = Math.max(0.6, s/1.35); clamp(); apply(); };
 document.getElementById('zreset').onclick = fit;
-fit();
+
+if (img.complete) { fit(); } else { img.onload = fit; }
 const zq = new URLSearchParams(location.search).get('zone');
-if (zq) setTimeout(function(){ focusZone(zq); }, 120);
+if (zq) setTimeout(() => focusZone(zq), 250);
 window.addEventListener('resize', fit);
 </script>
 </body>

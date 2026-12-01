@@ -65,6 +65,7 @@ h2.sec{font-size:15px;margin:20px 0 6px;color:var(--dim);letter-spacing:.04em}
 <script src="data/weapons.js?v=7"></script>
 <script src="data/vehicles.js?v=7"></script>
 <script src="data/places.js?v=2"></script>
+<script src="data/zoneimg.js?v=1"></script>
 <script>
 const P = {1:['必做','p1'], 2:['推薦','p2'], 3:['隨意','p3']};
 const LOSS = {no:['過咗就冇','no'], maybe:['有機會冇','maybe'], safe:['安全','ok']};
@@ -99,6 +100,12 @@ function render(){
     <div class="dcell"><span class="k">影響</span><span class="v">${it.effect}</span></div>
   </div>
 
+  ${(window.ZONEIMG&&window.ZONEIMG[it.zone])?`<figure class="zfig"><img class="zimg" src="${window.ZONEIMG[it.zone]}" alt="${it.zone} 位置圖" loading="lazy"><figcaption class="zcap">官方地圖裁剪：紅圈係大約位置（${it.zone}）。要精確位置睇下面步驟同任務頁實圖。</figcaption></figure>`:''}
+  ${(()=>{const n=it.name||'';let u=null,t=null;
+    if(/雜誌|漫畫|書/.test(n)){u='https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/';t='PowerPyx 實機位置圖（全部雜誌）';}
+    else if(/槍|步槍|手槍|輕機槍|霰彈|狙擊|刀/.test(n)){u='https://gtabase.com/gta-6/weapons';t='GTABase 武器實機位置圖';}
+    else {u='https://kingy.wiki/games/gta6/missables';t='kingy.wiki 易漏物品實機圖';}
+    return `<a class="dlink" target="_blank" rel="noopener" href="${u}">${t} →</a>`;})()}
   ${it.missionId ? `<a class="dlink" href="ch${it.ch}.html#${it.missionId}">任務攻略：「${it.mission}」 →</a>`
     : (it.mission ? `<a class="dlink" href="ch${it.ch}.html">第 ${it.ch} 章攻略 →</a>` : '')}
 

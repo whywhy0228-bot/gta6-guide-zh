@@ -1,7 +1,7 @@
 /* 易漏物品詳細資料 */
 window.MISSABLES = [
 /* ===== 第一章 ===== */
-{id:'lucy-sunglasses', ch:1, pri:3, loss:'no', k:'ms1:g',
+{id:'lucy-sunglasses', zone:'蘭托礁島', ch:1, pri:3, loss:'no', k:'ms1:g',
  name:'露西亞嘅太陽眼鏡', mission:'一日解放', missionId:'ch1m5',
  deadline:'「一日解放」任務一完，遊艇收檔',
  where:'遊艇中層，樓梯口一對情侶',
@@ -15,7 +15,7 @@ window.MISSABLES = [
   '拎完先繼續落樓梯搵馬蒂亞。任務完之後返唔到轉頭。'],
  note:'呢件係外觀類，漏咗唔影響任何獎盃同 100%。唔需要為佢重玩成個任務。'},
 
-{id:'donnie-38', ch:1, pri:1, loss:'no', k:'ms1:f',
+{id:'donnie-38', zone:'蘭托礁島', ch:1, pri:1, loss:'no', k:'ms1:f',
  name:'唐尼嘅 .38 左輪＋飛行員太陽眼鏡', mission:'阿唐的消失', missionId:'ch1m7',
  deadline:'任務完，車一爆就冇',
  where:'拖車浴室層架（眼鏡）；紅色車尾箱（.38）',
@@ -33,7 +33,7 @@ window.MISSABLES = [
   {t:'降旗專業分',d:'過場之前做完先上車，唔好急。'}],
  note:'三個易漏喺同一個任務，一次過搞掂。'},
 
-{id:'family-savings', ch:1, pri:1, loss:'no', k:'ms1:l',
+{id:'family-savings', zone:'蘭托礁島', ch:1, pri:1, loss:'no', k:'ms1:l',
  name:'家庭儲蓄 $5,000', mission:'元交', missionId:'ch1m1',
  deadline:'開始「遊客陷阱」即刻清',
  where:'屋企（傑森屋）嘅家庭儲蓄帳戶',
@@ -46,7 +46,7 @@ window.MISSABLES = [
   '開始「遊客陷阱」之前確認餘額夠 $5,000。'],
  note:'呢筆錢係你之後補錯漏、買槍、付第二章費用的本錢。'},
 
-{id:'manual-save', ch:1, pri:1, loss:'safe', k:'ms1:m',
+{id:'manual-save', zone:'蘭托礁島', ch:1, pri:1, loss:'safe', k:'ms1:m',
  name:'手動存檔（遊客陷阱之前）', mission:'遊客陷阱', missionId:'ch1m9',
  deadline:'沙灘開始「遊客陷阱」之前',
  where:'主機存檔選單，15 個手動槽',
@@ -59,7 +59,7 @@ window.MISSABLES = [
   '有咩漏咗，讀返呢個檔補。'],
  note:'GTA 6 冇任務重播、冇 NG+。手動存檔係唯一保險。'},
 
-{id:'jason-magazines', ch:1, pri:2, loss:'no', k:'ms1:k',
+{id:'jason-magazines', zone:'蘭托礁島', ch:1, pri:2, loss:'no', k:'ms1:k',
  name:'傑森屋五本雜誌', mission:'（自由漫遊，屋企）', missionId:null,
  deadline:'「遊客陷阱」之後屋企永久關閉',
  where:'傑森屋內外五個位',
@@ -79,7 +79,7 @@ window.MISSABLES = [
   {t:'Off the Hook',d:'屋底工具棚。讀完開五個釣魚點。'}],
  note:'呢五本最容易漏，因為唔喺任務入面，冇提示。'},
 
-{id:'lucy-necklace', ch:1, pri:2, loss:'no', k:'ms1:d',
+{id:'lucy-necklace', zone:'蘭托礁島', ch:1, pri:2, loss:'no', k:'ms1:d',
  name:'露西亞嘅項鍊 $475', mission:'風生水起', missionId:'ch1m20',
  deadline:'「歸家」開始',
  where:'海妖寶箱珠寶店（Siren’s Chest）',
@@ -92,7 +92,7 @@ window.MISSABLES = [
   '注意「歸家」一開就買唔到。'],
  note:'呢件影響第二章現金周轉，唔止係裝飾。'},
 
-{id:'home-five', ch:1, pri:2, loss:'no', k:'ms1:e',
+{id:'home-five', zone:'蘭托礁島', ch:1, pri:2, loss:'no', k:'ms1:e',
  name:'返家五件事＋修屋四項', mission:'歸家', missionId:'ch1m21',
  deadline:'「歸家」之前',
  where:'傑森屋',
@@ -105,7 +105,7 @@ window.MISSABLES = [
   '全部做完先開始「歸家」。'],
  note:'關係值會直接影響後期對話，唔止數值。'},
 
-{id:'lost-drugs', ch:1, pri:2, loss:'maybe', k:'ms1:b',
+{id:'lost-drugs', zone:'佩利肯谷', ch:1, pri:2, loss:'maybe', k:'ms1:b',
  name:'找到遺失的毒品（八包）', mission:'（元交之後短訊）', missionId:null,
  deadline:'唐尼收貨點有機會喺「萬裡無雲」之後關',
  where:'地圖四個區域',
@@ -120,7 +120,7 @@ window.MISSABLES = [
   '拎齊八包之後即刻去賣。帶住袋死咗會跌貨。'],
  note:'四區除佩利肯谷都有人，帶槍先入。'},
 
-{id:'donnie-drugs-dive', ch:1, pri:2, loss:'maybe', k:'ms1:c',
+{id:'donnie-drugs-dive', zone:'蘭托礁島海岸', ch:1, pri:2, loss:'maybe', k:'ms1:c',
  name:'唐尼遺失的毒品（潛水）', mission:'身陷沼澤', missionId:'ch1m6',
  deadline:'第一章尾',
  where:'海面潛點，要搭船',
@@ -133,7 +133,7 @@ window.MISSABLES = [
   '上水之後直接去布萊恩倉庫交貨，$1,200。'],
  note:'要搭船先到，唔好行岸邊。'},
 
-{id:'sherry-rum', ch:1, pri:2, loss:'maybe', k:'ms1:a',
+{id:'sherry-rum', zone:'蘭托礁島', ch:1, pri:2, loss:'maybe', k:'ms1:a',
  name:'雪莉的蘭姆酒＋偷走代步車', mission:'暢通管道', missionId:'ch1m17',
  deadline:'「遊客陷阱」',
  where:'南邊三醺酒行；佩姬架速克達',
@@ -148,7 +148,7 @@ window.MISSABLES = [
   '做完可以借佢架 Penumbra。'],
  note:'問起牆後面隻雀，地圖會出「珍奇動物店偽裝門面」，可以順手搶。'},
 
-{id:'rusty-anchor-merch', ch:1, pri:3, loss:'no', k:'ms1:h',
+{id:'rusty-anchor-merch', zone:'蘭托礁島', ch:1, pri:3, loss:'no', k:'ms1:h',
  name:'鏽蝕船錨 T-shirt＋帽', mission:'Ring the Bell!', missionId:'ch1s4',
  deadline:'「身陷沼澤」開頭嗰晚，之後酒吧唔再賣',
  where:'鏽蝕船錨酒吧（The Rusty Anchor）',
@@ -161,7 +161,7 @@ window.MISSABLES = [
   '一晚過後呢兩件就落架。'],
  note:'純外觀，唔影響獎盃，唔使為佢重玩。'},
 
-{id:'andy-jacket', ch:1, pri:3, loss:'no', k:'ms1:i',
+{id:'andy-jacket', zone:'蘭托礁島', ch:1, pri:3, loss:'no', k:'ms1:i',
  name:'安蒂嘅外套', mission:'溫暖的家', missionId:'ch1m10',
  deadline:'「溫暖的家」警察圍屋嗰段完',
  where:'電話叫安蒂接你，潛行到車',
@@ -174,7 +174,7 @@ window.MISSABLES = [
   '上車前確認外套已入手，再上車走。'],
  note:'外觀類，漏咗唔影響任何進度。'},
 
-{id:'first-meditation', ch:1, pri:3, loss:'safe', k:'ms1:j',
+{id:'first-meditation', zone:'蘭托礁島', ch:1, pri:3, loss:'safe', k:'ms1:j',
  name:'第一次冥想', mission:'實地行動', missionId:'ch1m2',
  deadline:'第一章尾（屋企關閉前）',
  where:'傑森屋露台',
@@ -187,7 +187,7 @@ window.MISSABLES = [
  note:'好多攻略話影響「Positive Mental Attitude」獎盃，11 月 21 日更新已確認唔計。'},
 
 /* ===== 第二章 ===== */
-{id:'capri-moreland', ch:2, pri:1, loss:'no', k:'ms2:f',
+{id:'capri-moreland', zone:'卡普里', ch:2, pri:1, loss:'no', k:'ms2:f',
  name:'卡普里警局莫蘭德 850', mission:'喝杯咖啡', missionId:'ch2m18',
  deadline:'Capri Cops 秘密任務完',
  where:'警車後備箱右邊',
@@ -200,7 +200,7 @@ window.MISSABLES = [
   '拎完先繼續任務，任務完就冇。'],
  note:'同類霰彈槍冇替代，係收藏必須。'},
 
-{id:'starlet-cards', ch:2, pri:2, loss:'no', k:'ms2:a',
+{id:'starlet-cards', zone:'蓋爾霍恩港', ch:2, pri:2, loss:'no', k:'ms2:a',
  name:'初星汽車旅館：兩張卡＋兩本雜誌', mission:'辦理退房', missionId:'ch2m27',
  deadline:'「辦理退房」之後旅館關閉',
  where:'初星汽車旅館（Starlet Motel）',
@@ -214,7 +214,7 @@ window.MISSABLES = [
   '有玩家報洗衣房有 Bryson Powers 卡，穩陣起見全間房都搜。'],
  note:'搬走之後成間旅館消失，冇回頭。'},
 
-{id:'wayman-test-drive', ch:2, pri:2, loss:'no', k:'ms2:c',
+{id:'wayman-test-drive', zone:'蓋爾霍恩港', ch:2, pri:2, loss:'no', k:'ms2:c',
  name:'幫威曼試車', mission:'日常代步車', missionId:'ch2m16',
  deadline:'離開旅館之後',
  where:'旅館停車場',
@@ -226,7 +226,7 @@ window.MISSABLES = [
   '做完先搬走。'],
  note:''},
 
-{id:'veteran-hunt', ch:2, pri:2, loss:'maybe', k:'ms2:g',
+{id:'veteran-hunt', zone:'佩利肯谷', ch:2, pri:2, loss:'maybe', k:'ms2:g',
  name:'智殺 SM-69（老兵打獵）', mission:'老兵打獵', missionId:'ch2m24',
  deadline:'有章節限制',
  where:'布列特任務「老兵打獵」',
@@ -239,7 +239,7 @@ window.MISSABLES = [
   '任務獎勵入武器輪。'],
  note:''},
 
-{id:'kyle-branch', ch:2, pri:2, loss:'safe', k:'ms2:h',
+{id:'kyle-branch', zone:'其他', ch:2, pri:2, loss:'safe', k:'ms2:h',
  name:'凱爾（Red Hulk）支線存檔', mission:'查看凱爾的情況', missionId:'ch3m11',
  deadline:'做「查看凱爾的情況」之前',
  where:'存檔選單',
@@ -251,7 +251,7 @@ window.MISSABLES = [
   '成功保住凱爾先繼續。'],
  note:''},
 
-{id:'outfit-shopping', ch:2, pri:3, loss:'no', k:'ms2:d',
+{id:'outfit-shopping', zone:'蓋爾霍恩港', ch:2, pri:3, loss:'no', k:'ms2:d',
  name:'這樣好看嗎？（買衫）', mission:'這樣好看嗎？', missionId:'ch2m9',
  deadline:'「姊妹淘之旅」之後，搬走前',
  where:'蓋爾霍恩港南邊超值世界',
@@ -263,7 +263,7 @@ window.MISSABLES = [
   '搬去罪惡市之前完成。'],
  note:''},
 
-{id:'pink-poodle', ch:2, pri:3, loss:'maybe', k:'ms2:e',
+{id:'pink-poodle', zone:'蓋爾霍恩港', ch:2, pri:3, loss:'maybe', k:'ms2:e',
  name:'歡豔撞球對手', mission:'午後歡豔', missionId:'ch2m25',
  deadline:'搬走前（攻略有分歧）',
  where:'歡豔（The Pink Poodle 類場所）',
@@ -276,7 +276,7 @@ window.MISSABLES = [
  note:'攻略站有分歧，本頁照寫兩種講法。'},
 
 /* ===== 第三章 ===== */
-{id:'monty-1922', ch:3, pri:1, loss:'no', k:'ms3:a',
+{id:'monty-1922', zone:'華森灣', ch:3, pri:1, loss:'no', k:'ms3:a',
  name:'蒙特的 1922', mission:'失落環節', missionId:'ch3m31',
  deadline:'離開影相房之後',
  where:'「失落環節」影相房地板',
@@ -289,7 +289,7 @@ window.MISSABLES = [
   '執完先返去繼續任務。'],
  note:'呢把槍係「調頭」類型，好多人一路向前就漏咗。'},
 
-{id:'jill-kalinga', ch:3, pri:1, loss:'no', k:'ms3:b',
+{id:'jill-kalinga', zone:'罪惡市', ch:3, pri:1, loss:'no', k:'ms3:b',
  name:'吉爾的卡林加 .50', mission:'安全詞', missionId:'ch3m30',
  deadline:'練習保險箱中途退出即冇',
  where:'「安全詞」保險箱',
@@ -302,7 +302,7 @@ window.MISSABLES = [
   '兩樣都拎先走。'],
  note:''},
 
-{id:'vanessa-growler', ch:3, pri:1, loss:'no', k:'ms3:c',
+{id:'vanessa-growler', zone:'罪惡市', ch:3, pri:1, loss:'no', k:'ms3:c',
  name:'凡妮莎嘅粉紅 Growler＋免費車庫', mission:'（灣濱公寓 201）', missionId:null,
  deadline:'「卡特爾搶劫」之後',
  where:'灣濱公寓 201 號房 → La Perle Del Rio 大道車庫',
@@ -318,7 +318,7 @@ window.MISSABLES = [
   '揸走粉紅色 Pfister Growler。'],
  note:'密碼兩個都唔同，電腦一個、車庫一個。'},
 
-{id:'bobby-brick', ch:3, pri:1, loss:'no', k:'ms3:d',
+{id:'bobby-brick', zone:'罪惡市', ch:3, pri:1, loss:'no', k:'ms3:d',
  name:'布比的磚 $3,500', mission:'磚斷毒行', missionId:'ch3m36',
  deadline:'行過第一間房之後',
  where:'「Bricked Up」第一間房',
@@ -330,7 +330,7 @@ window.MISSABLES = [
   '搵完先繼續行前。'],
  note:''},
 
-{id:'yago-race', ch:3, pri:1, loss:'no', k:'ms3:e',
+{id:'yago-race', zone:'罪惡市', ch:3, pri:1, loss:'no', k:'ms3:e',
  name:'與亞戈競速', mission:'與雅高競速', missionId:'ch3m24',
  deadline:'「飛車一場」之後幾個遊戲日',
  where:'地圖沙漏標記',
@@ -343,7 +343,7 @@ window.MISSABLES = [
   '跑第一名拎 $3,800。'],
  note:'限時任務，唔好拖。'},
 
-{id:'unexplained', ch:3, pri:2, loss:'no', k:'ms3:f',
+{id:'unexplained', zone:'罪惡市', ch:3, pri:2, loss:'no', k:'ms3:f',
  name:'來歷不明 第二、三部分', mission:'來歷不明', missionId:'ch3m3',
  deadline:'第三章完之前',
  where:'古董店哈利法克斯',
@@ -355,7 +355,7 @@ window.MISSABLES = [
   '第三章完之前做完。'],
  note:''},
 
-{id:'apt-magazines', ch:3, pri:2, loss:'no', k:'ms3:g',
+{id:'apt-magazines', zone:'罪惡市', ch:3, pri:2, loss:'no', k:'ms3:g',
  name:'兩本公寓雜誌＋夜店表演＋VIP 對話', mission:'登臺主演', missionId:'ch3m17',
  deadline:'「卡特爾搶劫」',
  where:'灣濱公寓；夜店',
@@ -368,7 +368,7 @@ window.MISSABLES = [
   '離開前上一樓 VIP 卡座聽對話。'],
  note:''},
 
-{id:'yhotel-cars', ch:3, pri:2, loss:'no', k:'ms3:i',
+{id:'yhotel-cars', zone:'罪惡市', ch:3, pri:2, loss:'no', k:'ms3:i',
  name:'Y Hotel 車道啲車', mission:'（第四章搬入前）', missionId:null,
  deadline:'第四章搬入之前',
  where:'Y Hotel 車道',
@@ -381,7 +381,7 @@ window.MISSABLES = [
  note:''},
 
 /* ===== 第四章 ===== */
-{id:'francisco-lmg', ch:4, pri:1, loss:'no', k:'ms4:a',
+{id:'francisco-lmg', zone:'罪惡市', ch:4, pri:1, loss:'no', k:'ms4:a',
  name:'法蘭西斯科的輕機槍 6', mission:'罪惡機場交鋒', missionId:'ch4m34',
  deadline:'上車之前',
  where:'VCIA 最後槍戰地面',
@@ -394,7 +394,7 @@ window.MISSABLES = [
   '執完先上車走。'],
  note:''},
 
-{id:'gold-vaults', ch:4, pri:1, loss:'no', k:'ms4:d',
+{id:'gold-vaults', zone:'罪惡市', ch:4, pri:1, loss:'no', k:'ms4:d',
  name:'那裡才有錢…（八個大金庫）', mission:'那裡才有錢…', missionId:'ch4m36',
  deadline:'「日落」之前',
  where:'Yasmani 貼士開啟八個金庫',
@@ -407,7 +407,7 @@ window.MISSABLES = [
   '日落之前全部開晒。'],
  note:'呢筆係本章最大現金來源之一。'},
 
-{id:'valet-gift', ch:4, pri:2, loss:'no', k:'ms4:b',
+{id:'valet-gift', zone:'罪惡市', ch:4, pri:2, loss:'no', k:'ms4:b',
  name:'壞司機！＋菲利佩的禮物', mission:'爛駕駛！', missionId:'ch4m11',
  deadline:'「權力遊戲」開始',
  where:'「派對狂歡」之後 Andrea 聯絡',
@@ -420,7 +420,7 @@ window.MISSABLES = [
   '「權力遊戲」一開就冇。'],
  note:'殺定放係二選一，決定咗冇得改。'},
 
-{id:'free-call', ch:4, pri:2, loss:'maybe', k:'ms4:c',
+{id:'free-call', zone:'漢姆萊特', ch:4, pri:2, loss:'maybe', k:'ms4:c',
  name:'這是一通免費電話…', mission:'這是一通免費電話…', missionId:'ch4m26',
  deadline:'限時，短訊之後盡快做',
  where:'用露西亞揸車近漢姆萊特',
@@ -434,7 +434,7 @@ window.MISSABLES = [
  note:'限時任務，收到短訊唔好拖。'},
 
 /* ===== 永久選擇 ===== */
-{id:'steroids', ch:4, pri:1, loss:'no', k:'ms5:a',
+{id:'steroids', zone:'罪惡市', ch:4, pri:1, loss:'no', k:'ms5:a',
  name:'健身之路：類固醇', mission:'增肌特訓', missionId:'ch4m13',
  deadline:'任務當下二選一',
  where:'「增肌特訓」Nate 問你',
@@ -446,7 +446,7 @@ window.MISSABLES = [
   '想保留原本外觀就拒絕。'],
  note:'純外觀但不可逆，唔影響數值獎盃。'},
 
-{id:'felipe-monty', ch:4, pri:1, loss:'no', k:'ms5:b',
+{id:'felipe-monty', zone:'罪惡市', ch:4, pri:1, loss:'no', k:'ms5:b',
  name:'菲利佩同蒙蒂嘅生死', mission:'終極狂歡', missionId:'ch4m8',
  deadline:'任務當下',
  where:'「終極狂歡」',
