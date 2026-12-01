@@ -157,3 +157,57 @@ details.m .body ol{padding-left:20px}
 
 body{padding-bottom:96px}
 #legend{margin-bottom:96px}
+
+/* 死線警告系統 */
+.deadline{position:sticky;top:0;z-index:40;display:flex;gap:10px;align-items:center;
+  background:linear-gradient(90deg,#4a0d14,#7a1220);border:1px solid #ff5a52;border-radius:14px;
+  padding:11px 13px;margin:10px 0 4px;color:#ffe8e6;font-size:13.5px;font-weight:800;line-height:1.45;
+  box-shadow:0 6px 18px rgba(255,90,82,.18)}
+.deadline .big{font-size:20px;line-height:1}
+.deadline a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.deadline .n{background:#ff5a52;color:#1a0507;border-radius:8px;padding:1px 7px;font-weight:900}
+
+.warn{border-left:4px solid #ff5a52;background:rgba(255,90,82,.08);padding:11px 13px;border-radius:10px;margin:12px 0}
+.warn b{color:#ff8b84}
+.warn .t{display:block;font-weight:900;color:#ff6b62;font-size:14px;margin-bottom:4px;letter-spacing:.3px}
+
+.miss{border:1px solid #3a2230;border-left:5px solid #ff5a52;background:var(--card);border-radius:14px;
+  padding:13px 14px;margin:12px 0}
+.miss.maybe{border-left-color:#ffc94d}
+.miss.ok{border-left-color:#4ade80}
+.mhead{display:flex;gap:9px;align-items:flex-start;margin-bottom:9px}
+.mhead h3{margin:0;font-size:16px;line-height:1.35;flex:1}
+.tag{flex:0 0 auto;font-size:11px;font-weight:900;padding:3px 8px;border-radius:7px;white-space:nowrap}
+.tag.no{background:#ff5a52;color:#1a0507}
+.tag.maybe{background:#ffc94d;color:#241a00}
+.tag.ok{background:#4ade80;color:#04220f}
+.mgrid{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:10px}
+.mgrid .row2{display:flex;gap:8px;font-size:13px;line-height:1.5}
+.mgrid .k{flex:0 0 74px;color:var(--dim2);font-weight:800;font-size:12px;padding-top:1px}
+.mgrid .v{flex:1;color:var(--txt)}
+.mgrid .v.bad{color:#ff8b84;font-weight:800}
+.mcheck{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800;color:var(--dim);
+  background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+.mcheck input{width:19px;height:19px;accent-color:#4ade80}
+
+.tag.p1{background:#ff3b30;color:#fff;box-shadow:0 0 0 2px rgba(255,59,48,.25)}
+.tag.p2{background:#ff9f0a;color:#241300}
+.tag.p3{background:#3a4250;color:#c8d2dd}
+article.miss[data-pri="1"]{border-left-width:6px;border-left-color:#ff3b30;background:linear-gradient(180deg,rgba(255,59,48,.06),transparent 60%),var(--card)}
+article.miss[data-pri="2"]{border-left-color:#ff9f0a}
+article.miss[data-pri="3"]{border-left-color:#3a4250;opacity:.92}
+
+.alertbar{display:flex;gap:11px;align-items:flex-start;text-decoration:none;color:#ffe8e6;
+  background:linear-gradient(135deg,#5a0f18,#7d1421);border:1px solid #ff5a52;border-radius:16px;
+  padding:13px 14px;margin:6px 0 4px;font-size:13.5px;line-height:1.5;
+  box-shadow:0 10px 26px -14px rgba(255,90,82,.8)}
+.alertbar .ic2{font-size:22px;line-height:1}
+.alertbar b{color:#fff;font-size:15px;display:block;margin-bottom:2px}
+.alertbar .go{display:inline-block;margin-top:6px;font-weight:900;color:#fff;text-decoration:underline}
+
+.mustdo{background:rgba(255,59,48,.09);border:1px solid rgba(255,59,48,.45);border-radius:14px;
+  padding:11px 13px;margin:14px 0 2px}
+.mustdo b{display:block;font-size:13px;color:#ff6b62;margin-bottom:8px;letter-spacing:.2px}
+.mustlist{display:flex;flex-wrap:wrap;gap:7px}
+.mustlist span{background:#2a1116;border:1px solid #ff5a52;color:#ffd9d6;font-size:12.5px;
+  font-weight:800;padding:6px 10px;border-radius:9px}
