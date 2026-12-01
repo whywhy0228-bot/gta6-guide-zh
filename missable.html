@@ -114,7 +114,7 @@ function render(){
     const w=(window.WEAPONS||[]).find(x=>x.id===wid), v=(window.VEHICLES||[]).find(x=>x.id===wid);
     const o=w||v; if(!o||!o.img) return '';
     const href=w?('weapon.html?id='+w.id):('vehicle.html?id='+v.id);
-    return `<a href="${href}" class="relimg"><img src="img/${o.img}" alt="${o.name}" loading="lazy"><span>實機圖 →</span></a>`;})()}
+    return `<a href="${href}" class="relimg"><img src="img/${o.img}" alt="${o.name}" loading="lazy"><span>官方物品圖 →</span></a>`;})()}
 
   ${it.missionId ? `<a class="dlink" href="ch${it.ch}.html#${it.missionId}">任務攻略：「${it.mission}」 →</a>`
     : (it.mission ? `<a class="dlink" href="ch${it.ch}.html">第 ${it.ch} 章攻略 →</a>` : '')}
