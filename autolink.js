@@ -48,7 +48,7 @@
         var el = node.parentElement;
         if (!el) return NodeFilter.FILTER_REJECT;
         if (SKIP.test(el.tagName)) return NodeFilter.FILTER_REJECT;
-        if (el.closest('a,button,label,summary,nav,header,script,style,svg')) return NodeFilter.FILTER_REJECT;
+        if (el.closest('a,button,label,summary,nav,header,footer,script,style,svg,.kicker,.hero2,.back,.top h1')) return NodeFilter.FILTER_REJECT;
         if (el.classList && (el.classList.contains('go') || el.classList.contains('en'))) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
