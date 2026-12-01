@@ -149,7 +149,7 @@ function draw(filter){
     t.textContent = it.type==='v'?'▣':it.type==='shop'?'$':'✦';
     t.setAttribute('text-anchor','middle'); t.setAttribute('dy','4'); t.setAttribute('class','pt');
     g.appendChild(c); g.appendChild(t);
-    g.addEventListener('click', () => open(it));
+    g.dataset.idx = String(items.indexOf(it));
     svgPins.appendChild(g);
   });
 }
@@ -161,6 +161,7 @@ function open(it){
   SHEET.classList.add('show');
 }
 document.getElementById('close').onclick = () => SHEET.classList.remove('show');
+SHEET.addEventListener('click', e => { if (e.target === SHEET) SHEET.classList.remove('show'); });
 document.querySelectorAll('#filters .chip').forEach(b => b.onclick = () => {
   document.querySelectorAll('#filters .chip').forEach(x => x.classList.remove('on'));
   b.classList.add('on'); draw(b.dataset.f);
@@ -180,7 +181,17 @@ function zoom(f){
 }
 document.getElementById('zin').onclick = () => zoom(0.75);
 document.getElementById('zout').onclick = () => zoom(1.33);
-let drag = null;
+let drag = null, tap = null;
+svg.addEventListener('pointerdown', e => {
+  tap = {x:e.clientX, y:e.clientY, pin:(e.target.closest && e.target.closest('.pin')) || null};
+}, true);
+svg.addEventListener('pointerup', e => {
+  if (!tap) return;
+  const moved = Math.hypot(e.clientX-tap.x, e.clientY-tap.y);
+  const pin = tap.pin || (e.target.closest && e.target.closest('.pin'));
+  const t = tap; tap = null;
+  if (pin && moved < 14){ const it = items[Number(pin.dataset.idx)]; if (it) open(it); }
+});
 svg.addEventListener('pointerdown', e => {
   if (e.target.closest('.pin')) return;           // 撳釘唔當拖動
   drag = {x:e.clientX, y:e.clientY, vb:{...vb}}; svg.setPointerCapture(e.pointerId);
