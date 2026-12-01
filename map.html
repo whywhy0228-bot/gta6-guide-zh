@@ -2,15 +2,45 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>地圖｜GTA 6 繁中攻略</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
+<style>
+.mapbox{position:relative;margin:10px 0 18px;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  background:#07131c;touch-action:none;height:64vh;min-height:420px}
+#stage{position:absolute;inset:0;transform-origin:0 0}
+#stage svg{display:block;width:100%;height:auto}
+.toolbar{position:absolute;right:10px;bottom:12px;display:flex;flex-direction:column;gap:8px;z-index:5}
+.toolbar button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(22,26,37,.92);
+  color:var(--txt);font-size:18px;font-weight:900}
+.legend2{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim2);margin:8px 2px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.searchbar{display:flex;gap:8px;margin:10px 0 0}
+.searchbar input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);
+  padding:11px 13px;font-size:14px}
+.sheet{position:fixed;left:0;right:0;bottom:0;transform:translateY(110%);transition:transform .22s ease;visibility:hidden;
+  z-index:60;background:var(--card);border-top:1px solid var(--line);max-height:66vh;overflow:auto;
+  padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+.sheet.show{transform:translateY(0);visibility:visible}
+.sheet h3{margin:2px 0 10px;font-size:16px}
+.sheet .x{position:absolute;right:10px;top:6px;background:none;border:0;color:var(--dim2);font-size:24px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);color:var(--txt)}
+.row:last-child{border-bottom:0}
+.row .ic2{width:26px;text-align:center}
+.row .nm{flex:1;font-size:14px;font-weight:700}
+.row .wh{display:block;font-size:11.5px;color:var(--dim2);font-weight:400;margin-top:2px}
+.row .ar{color:var(--dim2)}
+.cl{cursor:pointer}
+.cl circle{stroke:#04101a;stroke-width:2.5}
+.cl text{font-size:11px;font-weight:900;fill:#04101a;pointer-events:none}
+.cl .lbl{fill:#dbe6f0;font-size:10.5px;font-weight:800;paint-order:stroke;stroke:#07131c;stroke-width:3}
+</style>
 </head>
 <body>
 <header class="top">
   <a class="back" href="index.html">← 返回</a>
-  <h1>Leonida 據點地圖</h1>
-  <p class="sub">撳釘睇資料。位置係區域級，唔係 GPS 精確點。</p>
+  <h1>Leonida 地圖</h1>
+  <p class="sub">撳區睇入面有咩，雙指縮放。位置去到區，唔係街口。</p>
 </header>
 
 <main>
@@ -18,61 +48,78 @@
     <button class="chip on" data-f="all">全部</button>
     <button class="chip" data-f="w">武器</button>
     <button class="chip" data-f="v">載具</button>
-    <button class="chip" data-f="s">死線／必拎</button>
+    <button class="chip" data-f="s">死線</button>
     <button class="chip" data-f="shop">商店</button>
   </div>
 
-  <div class="zoom">
-      <button id="zin">＋</button><button id="zout">－</button>
+  <div class="searchbar"><input id="q" placeholder="搵武器／載具名，例如 VF-G1、Growler"></div>
+
+  <div class="mapbox" id="box">
+    <div id="stage">
+      <svg viewBox="0 0 1000 1240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#081a26"/><stop offset="1" stop-color="#04121b"/>
+          </linearGradient>
+          <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#16292d"/><stop offset="1" stop-color="#101f26"/>
+          </linearGradient>
+        </defs>
+
+        <rect width="1000" height="1240" fill="url(#sea)"/>
+        <g stroke="#12303f" stroke-width="1" opacity=".5" fill="none">
+          <path d="M0,1050 C240,1010 420,1100 700,1060"/><path d="M0,1120 C260,1080 460,1160 720,1120"/>
+          <path d="M0,980 C220,940 430,1020 690,980"/>
+        </g>
+
+        <path d="M300,60 C420,30 600,20 760,60 C880,90 960,150 962,250 C966,360 900,430 830,470
+                 C760,510 700,560 640,600 C580,640 520,640 470,600 C420,560 400,500 370,450
+                 C340,400 300,370 290,300 C282,230 270,110 300,60 Z"
+              fill="url(#land)" stroke="#2f5b63" stroke-width="2"/>
+        <path d="M880,150 C930,150 960,190 952,240 C944,292 900,318 862,306 C824,294 812,250 826,208 C838,172 852,150 880,150 Z"
+              fill="#132530" stroke="#2f5b63" stroke-width="2"/>
+        <g fill="url(#land)" stroke="#2f5b63" stroke-width="2">
+          <path d="M120,660 C170,646 226,654 244,682 C262,710 236,736 190,738 C142,740 108,720 106,696 C104,678 108,666 120,660 Z"/>
+          <path d="M270,700 C312,694 344,712 344,736 C344,762 308,776 274,768 C242,760 236,736 248,718 C254,708 260,702 270,700 Z"/>
+          <path d="M96,780 C150,766 206,778 214,810 C222,844 176,866 128,858 C82,850 62,824 70,802 C74,790 82,784 96,780 Z"/>
+          <path d="M228,800 C272,794 300,812 300,838 C300,866 264,880 230,872 C198,864 192,838 202,820 C208,810 216,804 228,800 Z"/>
+          <path d="M84,896 C146,880 206,894 216,930 C226,968 172,992 114,982 C60,972 40,944 50,920 C56,906 66,900 84,896 Z"/>
+          <path d="M232,924 C276,918 306,938 306,966 C306,996 268,1010 232,1000 C198,990 192,964 202,946 C208,936 216,928 232,924 Z"/>
+          <path d="M60,1000 C104,992 132,1010 132,1036 C132,1064 96,1078 62,1070 C30,1062 26,1038 36,1020 C42,1010 48,1004 60,1000 Z"/>
+          <path d="M196,1034 C244,1024 278,1044 278,1074 C278,1106 238,1122 198,1112 C160,1102 152,1074 164,1054 C170,1044 180,1038 196,1034 Z"/>
+        </g>
+
+        <g fill="none" stroke="#3d6b57" stroke-width="3" stroke-linecap="round" opacity=".85">
+          <path d="M120,700 C160,760 180,830 210,900 C232,952 250,1000 262,1046"/>
+          <path d="M300,80 C340,180 360,290 380,380 C400,470 430,540 470,590"/>
+          <path d="M380,380 C470,360 560,360 650,330 C740,300 840,260 900,220"/>
+          <path d="M640,600 C700,520 760,440 820,380"/>
+        </g>
+
+        <g id="clusters"></g>
+      </svg>
     </div>
-  <div class="mapwrap">
-    <svg id="map" viewBox="0 0 1000 1180" xmlns="http://www.w3.org/2000/svg">
-      <rect width="1000" height="1180" fill="#0a1620"/>
-      <!-- 大陸 -->
-      <path d="M300,40 L980,20 L980,560 L760,600 L640,540 L560,560 L470,500 L420,430 L360,400 L300,300 Z"
-            fill="#16232b" stroke="#243743" stroke-width="2"/>
-      <!-- 群島 -->
-      <ellipse cx="230" cy="620" rx="120" ry="46" fill="#16232b" stroke="#243743" stroke-width="2"/>
-      <ellipse cx="150" cy="720" rx="86" ry="34" fill="#16232b" stroke="#243743" stroke-width="2"/>
-      <ellipse cx="300" cy="760" rx="70" ry="30" fill="#16232b" stroke="#243743" stroke-width="2"/>
-      <ellipse cx="180" cy="860" rx="110" ry="42" fill="#16232b" stroke="#243743" stroke-width="2"/>
-      <ellipse cx="360" cy="880" rx="64" ry="26" fill="#16232b" stroke="#243743" stroke-width="2"/>
-      <ellipse cx="120" cy="980" rx="58" ry="24" fill="#16232b" stroke="#243743" stroke-width="2"/>
-      <ellipse cx="250" cy="1030" rx="66" ry="26" fill="#16232b" stroke="#243743" stroke-width="2"/>
-      <!-- 區域名 -->
-      
-      <g id="pins"></g>
-      <g class="zl" paint-order="stroke" stroke="#0a1620" stroke-width="4" font-size="17" fill="#5d7183" font-weight="700">
-        <text x="820" y="120">罪惡市</text>
-        <text x="700" y="250">南區／市中心</text>
-        <text x="560" y="330">卡普里</text>
-        <text x="430" y="200">蓋爾霍恩港</text>
-        <text x="360" y="300">巴爾塞羅</text>
-        <text x="500" y="430">佩利肯谷</text>
-        <text x="250" y="600">山貓礁</text>
-        <text x="120" y="700">華森灣</text>
-        <text x="270" y="745">漢姆萊特</text>
-        <text x="150" y="845">蘭托礁島</text>
-        <text x="330" y="865">濕人灣</text>
-        <text x="95" y="965">許可礁島群</text>
-        <text x="230" y="1015">里克薩斯礁島</text>
-      </g>
-    </svg>
+    <div class="toolbar">
+      <button id="zin">＋</button><button id="zout">－</button><button id="zreset">⟲</button>
+    </div>
   </div>
 
-  <div class="card" id="legend">
-    <b>點用：</b>撳任何一個釘，下面會出嗰件嘢嘅位置同詳細頁連結。「死線」＝過咗就冇。商店釘集中喺城市，只標大約位置。
+  <div class="legend2">
+    <span><span class="dot" style="background:#ff3d81"></span>武器</span>
+    <span><span class="dot" style="background:#26e0d0"></span>載具</span>
+    <span><span class="dot" style="background:#ffc94d"></span>商店</span>
+    <span><span class="dot" style="background:#ff5a52"></span>死線</span>
+  </div>
+
+  <div class="card" style="margin-top:12px;margin-bottom:80px">
+    <b>點解係區域級：</b>官方地圖嘅遊戲座標未公開，硬猜街口只會誤導。呢個地圖保證「喺邊一區、有幾多未拎」，實際路線喺詳細頁。<br><a href="verify.html">資料核實狀態</a>
   </div>
 </main>
 
 <div class="sheet" id="sheet">
-  <div class="sheetIn">
-    <button class="x" id="close">×</button>
-    <h3 id="sName">—</h3>
-    <p class="dim" id="sWhere"></p>
-    <p id="sHow" class="small"></p>
-    <a class="go" id="sGo" href="#">睇詳細資料 →</a>
-  </div>
+  <button class="x" id="close">×</button>
+  <h3 id="sTitle">—</h3>
+  <div id="sList"></div>
 </div>
 
 <nav class="bot">
@@ -85,126 +132,165 @@
   <a href="money.html"><span class="ic">$</span>賺錢</a>
 </nav>
 
-<script src="data/weapons.js?v=5"></script>
-<script src="data/vehicles.js?v=5"></script>
+<script src="data/weapons.js?v=6"></script>
+<script src="data/vehicles.js?v=6"></script>
 <script>
-const ZONE = {
-  "蘭托礁島": [150,845], "蘭托礁島海岸": [105,905], "漢姆萊特": [270,745], "漢姆萊特沼澤": [215,795],
-  "佩利肯谷": [500,430], "濕人灣": [330,865], "腹灣": [250,830], "華森灣": [120,700],
-  "山貓礁": [250,600], "山貓灣": [360,640], "許可礁島群": [95,965], "里克薩斯礁島": [230,1015],
-  "聖阿塔威海峽": [60,1075], "巴爾塞羅": [360,300], "蓋爾霍恩港": [430,200],
-  "罪惡市": [820,140], "南區": [700,250], "小古巴": [760,300], "市中心": [840,230],
-  "卡普里": [560,330], "摩西車庫": [470,250], "其他": [880,420]
+const Z = {
+  "蘭托礁島":[168,838], "蘭托礁島海岸":[104,806], "漢姆萊特":[262,742], "漢姆萊特沼澤":[214,690],
+  "佩利肯谷":[470,540], "濕人灣":[268,838], "腹灣":[204,772], "華森灣":[150,700],
+  "山貓礁":[236,650], "山貓灣":[300,676], "許可礁島群":[96,930], "里克薩斯礁島":[240,972],
+  "聖阿塔威海峽":[74,1020], "零英里":[62,860], "巴爾塞羅":[372,318], "南風":[340,452],
+  "蓋爾霍恩港":[406,250], "罪惡市":[884,222], "南區":[762,296], "小古巴":[890,330],
+  "市中心":[826,300], "卡普里":[590,394], "其他":[700,470], "摩西車庫":[470,340]
 };
-const REG = {
-  "swamp-bait-akulus":"漢姆萊特沼澤", "cruel-huntsman-sm69":"佩利肯谷", "crabshack-vf5":"佩利肯谷",
-  "kingfisher-w22":"濕人灣", "kingfisher-laird350":"腹灣", "donnie-hawk-laird38":"蘭托礁島",
-  "gun-nut-sms01":"蘭托礁島海岸", "conspiracy-type9":"巴爾塞羅", "komchat-12":"蘭托礁島海岸",
-  "assassin-nipper38":"許可礁島群", "smuggler-gorss425":"許可礁島群", "drug-mule-kz59":"里克薩斯礁島",
-  "turn-nipper38":"山貓灣", "shark-knife":"聖阿塔威海峽", "lapolia-vfg1-gold":"華森灣",
-  "lapolia-kz59-gold":"山貓礁", "malabonte-kz59":"漢姆萊特", "hunter-laird350":"漢姆萊特沼澤",
-  "bowling-moreland850":"蓋爾霍恩港", "bret-sm69":"其他", "cpd-moreland850":"卡普里",
-  "monty-1922":"華森灣", "gil-kalinga50":"其他", "francisco-lmg6":"罪惡市",
-  "vanessa-growler":"罪惡市", "black-moth-kamacho":"華森灣", "nancys-crawler":"其他",
-  "turbo-ruiner":"蘭托礁島", "blazing-mallard":"山貓礁", "gunrunner-kamacho":"巴爾塞羅",
-  "driveshaft-journey":"華森灣", "crawler82":"蓋爾霍恩港",
-  "moses-crawler":"摩西車庫", "moses-gift":"摩西車庫", "dominator-highway":"蓋爾霍恩港",
-  "nightblade":"其他", "burmes":"其他", "baja":"其他", "puncture":"其他", "hessler32":"其他",
-  "yhotel-cars":"罪惡市", "land-comet-s2":"罪惡市", "enduro-crest":"蘭托礁島", "ganado70":"蘭托礁島",
-  "phoenix":"蘭托礁島",
-  "buy-wcr1":"南區","buy-es9":"漢姆萊特","buy-moreland850":"其他","buy-w10":"其他",
-  "buy-woodland":"卡普里","buy-starspangled":"南區","buy-hind":"小古巴","buy-dq9":"南區",
-  "buy-mustang357":"南區","buy-firebreak":"其他","buy-alphadrx":"市中心","buy-nightpower":"巴爾塞羅"
+const R = {
+ "swamp-bait-akulus":"漢姆萊特沼澤","cruel-huntsman-sm69":"佩利肯谷","crabshack-vf5":"佩利肯谷",
+ "kingfisher-w22":"濕人灣","kingfisher-laird350":"腹灣","donnie-hawk-laird38":"蘭托礁島",
+ "gun-nut-sms01":"蘭托礁島海岸","conspiracy-type9":"巴爾塞羅","komchat-12":"蘭托礁島海岸",
+ "assassin-nipper38":"許可礁島群","smuggler-gorss425":"許可礁島群","drug-mule-kz59":"里克薩斯礁島",
+ "turn-nipper38":"山貓灣","shark-knife":"聖阿塔威海峽","lapolia-vfg1-gold":"華森灣",
+ "lapolia-kz59-gold":"山貓礁","malabonte-kz59":"漢姆萊特","hunter-laird350":"漢姆萊特沼澤",
+ "bowling-moreland850":"蓋爾霍恩港","bret-sm69":"其他","cpd-moreland850":"卡普里",
+ "monty-1922":"華森灣","gil-kalinga50":"其他","francisco-lmg6":"罪惡市",
+ "vanessa-growler":"罪惡市","black-moth-kamacho":"華森灣","nancys-crawler":"其他",
+ "turbo-ruiner":"蘭托礁島","blazing-mallard":"山貓礁","gunrunner-kamacho":"巴爾塞羅",
+ "driveshaft-journey":"華森灣","crawler82":"蓋爾霍恩港",
+ "moses-crawler":"摩西車庫","moses-gift":"摩西車庫","dominator-highway":"蓋爾霍恩港",
+ "nightblade":"其他","burmes":"其他","baja":"其他","puncture":"其他","hessler32":"其他",
+ "yhotel-cars":"罪惡市","land-comet-s2":"罪惡市","enduro-crest":"蘭托礁島","ganado70":"蘭托礁島",
+ "phoenix":"蘭托礁島",
+ "buy-wcr1":"南區","buy-es9":"漢姆萊特","buy-moreland850":"其他","buy-w10":"其他",
+ "buy-woodland":"卡普里","buy-starspangled":"南區","buy-hind":"小古巴","buy-dq9":"南區",
+ "buy-mustang357":"南區","buy-firebreak":"其他","buy-alphadrx":"市中心","buy-nightpower":"巴爾塞羅"
 };
-const SHEET = document.getElementById('sheet');
-const esc = s => (s||'').replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+
 let items = [];
 (window.WEAPONS||[]).forEach(w => items.push({id:w.id, type:w.id.startsWith('buy-')?'shop':'w',
-  name:w.name, where:w.where, how:(w.how||[])[0]||'', pri:w.pri, href:'weapon.html?id='+w.id}));
-(window.VEHICLES||[]).forEach(v => items.push({id:v.id, type:'v', name:v.name, where:v.where,
-  how:(v.how||[])[0]||'', pri:v.pri, href:'vehicle.html?id='+v.id}));
+  name:w.name, where:w.where||'', pri:w.pri, href:'weapon.html?id='+w.id}));
+(window.VEHICLES||[]).forEach(v => items.push({id:v.id, type:'v', name:v.name,
+  where:v.where||'', pri:v.pri, href:'vehicle.html?id='+v.id}));
+items.forEach(i => i.zone = R[i.id] || '其他');
 
-const svgPins = document.getElementById('pins');
-function draw(filter){
-  svgPins.innerHTML = '';
-  const used = {};
-  items.forEach(it => {
-    if (filter!=='all'){
-      if (filter==='s' ? it.pri!=='S' : it.type!==filter) return;
-    }
-    const zone = ZONE[REG[it.id]||'其他'];
-    const k = REG[it.id]||'其他';
-    used[k] = (used[k]||0);
-    const n = used[k]++;
-    const ring = Math.floor(n/6);
-    const r = 22 + ring*34;
-    const a = (n%6)/6*6.28318 + ring*0.9;
-    const x = zone[0] + Math.cos(a)*r, y = zone[1] + 30 + Math.sin(a)*r;
-    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
-    g.setAttribute('class','pin '+(it.pri==='S'?'pS':''));
-    g.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`);
-    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
-    c.setAttribute('r','11'); c.setAttribute('class','pc '+(it.type==='v'?'vc':it.type==='shop'?'sc':'wc'));
-    const t = document.createElementNS('http://www.w3.org/2000/svg','text');
-    t.textContent = it.type==='v'?'▣':it.type==='shop'?'$':'✦';
-    t.setAttribute('text-anchor','middle'); t.setAttribute('dy','4'); t.setAttribute('class','pt');
-    g.appendChild(c); g.appendChild(t);
-    g.dataset.idx = String(items.indexOf(it));
-    svgPins.appendChild(g);
+const SVGNS = 'http://www.w3.org/2000/svg';
+const gEl = document.getElementById('clusters');
+const sheet = document.getElementById('sheet');
+let filter = 'all', query = '';
+const COLOR = {w:'#ff3d81', v:'#26e0d0', shop:'#ffc94d'};
+
+function visible(it){
+  if (filter === 's' ? it.pri !== 'S' : (filter !== 'all' && it.type !== filter)) return false;
+  if (query && !(it.name.includes(query) || it.where.includes(query))) return false;
+  return true;
+}
+
+function render(){
+  gEl.innerHTML = '';
+  const groups = {};
+  items.filter(visible).forEach(it => (groups[it.zone] = groups[it.zone] || []).push(it));
+  Object.keys(groups).forEach(zone => {
+    const list = groups[zone], a = Z[zone] || Z['其他'];
+    const hasS = list.some(i => i.pri === 'S');
+    const counts = {w:0, v:0, shop:0};
+    list.forEach(i => counts[i.type]++);
+    const main = counts.w >= counts.v && counts.w >= counts.shop ? 'w' : (counts.v >= counts.shop ? 'v' : 'shop');
+    const r = 14 + Math.min(10, list.length * 1.4);
+
+    const grp = document.createElementNS(SVGNS,'g');
+    grp.setAttribute('class','cl');
+    grp.setAttribute('transform',`translate(${a[0]},${a[1]})`);
+
+    const halo = document.createElementNS(SVGNS,'circle');
+    halo.setAttribute('r', String(r+6));
+    halo.setAttribute('fill', hasS ? 'rgba(255,90,82,.20)' : 'rgba(255,255,255,.05)');
+    grp.appendChild(halo);
+
+    const c = document.createElementNS(SVGNS,'circle');
+    c.setAttribute('r', String(r)); c.setAttribute('fill', COLOR[main] || '#ff3d81');
+    grp.appendChild(c);
+
+    const t = document.createElementNS(SVGNS,'text');
+    t.setAttribute('text-anchor','middle'); t.setAttribute('dy','4');
+    t.textContent = list.length;
+    grp.appendChild(t);
+
+    const l = document.createElementNS(SVGNS,'text');
+    l.setAttribute('class','lbl'); l.setAttribute('text-anchor','middle'); l.setAttribute('y', String(r+16));
+    l.textContent = zone;
+    grp.appendChild(l);
+
+    grp.addEventListener('click', e => { e.stopPropagation(); openSheet(zone, list); });
+    gEl.appendChild(grp);
   });
 }
-function open(it){
-  document.getElementById('sName').textContent = it.name;
-  document.getElementById('sWhere').textContent = it.where || '';
-  document.getElementById('sHow').textContent = it.how || '';
-  document.getElementById('sGo').href = it.href;
-  SHEET.classList.add('show');
+
+function openSheet(zone, list){
+  document.getElementById('sTitle').textContent = zone + '｜' + list.length + ' 項';
+  document.getElementById('sList').innerHTML = list.map(i =>
+    '<a class="row" href="' + i.href + '">' +
+      '<span class="ic2">' + (i.type==='v'?'▣':i.type==='shop'?'$':'✦') + '</span>' +
+      '<span class="nm">' + i.name + (i.pri==='S'?' <span style="color:#ff5a52">S</span>':'') +
+        '<span class="wh">' + i.where + '</span></span>' +
+      '<span class="ar">›</span></a>').join('');
+  sheet.classList.add('show');
 }
-document.getElementById('close').onclick = () => SHEET.classList.remove('show');
-SHEET.addEventListener('click', e => { if (e.target === SHEET) SHEET.classList.remove('show'); });
+document.getElementById('close').onclick = () => sheet.classList.remove('show');
+sheet.addEventListener('click', e => { if (e.target === sheet) sheet.classList.remove('show'); });
 document.querySelectorAll('#filters .chip').forEach(b => b.onclick = () => {
   document.querySelectorAll('#filters .chip').forEach(x => x.classList.remove('on'));
-  b.classList.add('on'); draw(b.dataset.f);
+  b.classList.add('on'); filter = b.dataset.f; render();
 });
-draw('all');
+document.getElementById('q').addEventListener('input', e => { query = e.target.value.trim(); render(); });
+render();
 
-// 縮放同拖動
-const svg = document.getElementById('map');
-const VB0 = {x:0,y:0,w:1000,h:1180};
-let vb = {...VB0};
-function applyVB(){ svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
-function zoom(f){
-  const cx = vb.x + vb.w/2, cy = vb.y + vb.h/2;
-  const nw = Math.min(1600, Math.max(260, vb.w*f)), nh = nw*VB0.h/VB0.w;
-  vb = {x: cx-nw/2, y: cy-nh/2, w:nw, h:nh};
-  applyVB();
+const stage = document.getElementById('stage'), box = document.getElementById('box');
+let s = 1, tx = 0, ty = 0, start = null, pinch = null;
+const W = 1000, H = 1240;
+function apply(){ stage.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')'; }
+function clamp(){
+  const bw = box.clientWidth, bh = box.clientHeight;
+  if (W*s > bw) tx = Math.min(0, Math.max(bw - W*s, tx));
+  if (H*s > bh) ty = Math.min(0, Math.max(bh - H*s, ty));
 }
-document.getElementById('zin').onclick = () => zoom(0.75);
-document.getElementById('zout').onclick = () => zoom(1.33);
-let drag = null, tap = null;
-svg.addEventListener('pointerdown', e => {
-  tap = {x:e.clientX, y:e.clientY, pin:(e.target.closest && e.target.closest('.pin')) || null};
-}, true);
-svg.addEventListener('pointerup', e => {
-  if (!tap) return;
-  const moved = Math.hypot(e.clientX-tap.x, e.clientY-tap.y);
-  const pin = tap.pin || (e.target.closest && e.target.closest('.pin'));
-  const t = tap; tap = null;
-  if (pin && moved < 14){ const it = items[Number(pin.dataset.idx)]; if (it) open(it); }
+function fit(){
+  const pad = 8;
+  s = Math.min((box.clientWidth - pad*2) / W, (box.clientHeight - pad*2) / H);
+  tx = (box.clientWidth - W*s) / 2;
+  ty = (box.clientHeight - H*s) / 2;
+  apply();
+}
+box.addEventListener('pointerdown', e => {
+  if (e.target.closest('.cl') || e.target.closest('.toolbar')) return;
+  start = {x:e.clientX, y:e.clientY, tx:tx, ty:ty};
+  box.setPointerCapture(e.pointerId);
 });
-svg.addEventListener('pointerdown', e => {
-  if (e.target.closest('.pin')) return;           // 撳釘唔當拖動
-  drag = {x:e.clientX, y:e.clientY, vb:{...vb}}; svg.setPointerCapture(e.pointerId);
+box.addEventListener('pointermove', e => {
+  if (!start) return;
+  tx = start.tx + (e.clientX - start.x);
+  ty = start.ty + (e.clientY - start.y);
+  clamp(); apply();
 });
-svg.addEventListener('pointermove', e => {
-  if(!drag) return;
-  const k = vb.w / svg.clientWidth;
-  vb.x = drag.vb.x - (e.clientX-drag.x)*k;
-  vb.y = drag.vb.y - (e.clientY-drag.y)*k;
-  applyVB();
-});
-svg.addEventListener('pointerup', () => { drag = null; });
-svg.addEventListener('pointercancel', () => drag = null);
+box.addEventListener('pointerup', () => start = null);
+box.addEventListener('pointercancel', () => start = null);
+box.addEventListener('touchstart', e => {
+  if (e.touches.length === 2){
+    const a = e.touches[0], b = e.touches[1];
+    pinch = {d: Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY), s: s};
+  }
+}, {passive:true});
+box.addEventListener('touchmove', e => {
+  if (e.touches.length === 2 && pinch){
+    const a = e.touches[0], b = e.touches[1];
+    const d = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
+    s = Math.min(2.6, Math.max(0.5, pinch.s * d / pinch.d));
+    clamp(); apply();
+  }
+}, {passive:true});
+box.addEventListener('touchend', () => pinch = null);
+document.getElementById('zin').onclick = () => { s = Math.min(2.6, s*1.25); clamp(); apply(); };
+document.getElementById('zout').onclick = () => { s = Math.max(0.5, s/1.25); clamp(); apply(); };
+document.getElementById('zreset').onclick = fit;
+fit();
+window.addEventListener('resize', fit);
 </script>
 </body>
 </html>
