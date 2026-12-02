@@ -3,13 +3,14 @@
 window.VEHICLES = [
 {
   id:"andrew-thrax",img:"v-andrew-thrax.jpg",map:"vmap-andrew-thrax.webp", name:"安德魯·諾德嘅瑟雷斯", en:"Truffade Andrew Node's Thrax",
-  cls:"超跑", ch:"第二章", pri:"S", miss:false, icon:"💎",
+  cls:"超跑", ch:"第三章", pri:"S", miss:false, icon:"💎",
   where:"星魚島 Sabal Circle 東南邊豪宅車庫（罪惡市北部 Rialto 群島，Waxman 島北面）",
-  trigger:"解隱藏支線「通渠佬」（No Flusher）：海洋海灘掃 10 個塗鴉。唔關主線事，第二章隨時做得。",
+  trigger:"第三章先開得。Cal 發短訊之後，用 WAiNK 掃公廁嘅「#NoFlushers」QR code 起任務，再掃 10 個塗鴉。第二章掃唔到，企喺塗鴉前面都冇提示。",
   price:"拎車免費，登記費 $70,000；用首次免費登記就 $0",
   how:[
-    "海洋海灘 Ocean Beach 一帶搵 10 個藍色通渠佬塗鴉，畫喺行人路同渠蓋旁邊，由南面海灘掃到北面 Oldby 島。全 10 個位置見下面清單。",
-    "長按十字鍵上開 WAiNK，對住塗鴉按 R1 掃。掃完第一個會收到短訊，一定要答 yes，唔答個任務唔會行。",
+    "去到第三章，Cal 會發短訊。先用 WAiNK 掃公廁入面「停止！唔好沖廁！#NoFlushers」嘅 QR code 起任務（例如安全屋北面 Dynamix 健身房嗰個廁所），掃完佢會叫你等群組消息。",
+    "海洋海灘一帶搵通渠佬塗鴉，全區共 15 個，掃夠 10 個就得。畫喺行人路同渠蓋旁邊，由南面海灘掃到北面 Oldby 島，位置見下面清單。",
+    "行到塗鴉前面要行慢，等手掣震、右下角彈提示，先長按十字鍵上開 WAiNK，對住塗鴉上面個圖示按 R1。冇震即係未鎖定或者任務未開始。",
     "掃夠 10 個會被拉入群組，地圖 pin 出 Ocean Beach 西面一個鎖住嘅車庫。",
     "門邊有張便條，翻起佢見密碼 8554013。入去睇一圈，星魚島豪宅就會標上地圖。",
     "去豪宅扑暈兩個守衛，開車庫揸走架藍色瑟雷斯。守衛搞唔掂就用手機叫車服務，由後園水邊摸入去。",
@@ -17,7 +18,7 @@ window.VEHICLES = [
   ],
   why:"全遊戲唯一 Speed 9.2 嘅車，加速 8.9，快過普通瑟雷斯 0.5 速度。無追蹤器、保安已關、唔需要鑰匙複製器，用首次免費登記即係 $0 攞走最快嗰架。",
   alt:"唔想掃 10 個塗鴉就揀 Progen 皇家紅寶石 Emerus（登記費 $29,900）或 Vapid 熱火 Hustler（$21,900），都係無追蹤器、摩西收得。",
-  note:"免費登記只有一次，用咗就冇。登記獨特車會彈警告話會失去個獨有名，性能唔變。未登記之前一死或者被拉就會冇咗架車。"
+  note:"免費登記只有一次，用咗就冇，所以第二章唔好亂用，留到第三章拎到呢架先用。登記獨特車會彈警告話會失去個獨有名，性能唔變。未登記之前一死或者被拉就會冇咗架車。"
 },
 {
   id:"vanessa-growler",img:"v-vanessa-growler.webp", name:"凡妮莎嘅粉紅 Pfister Growler", en:"Vanessa's Pink Pfister Growler",
