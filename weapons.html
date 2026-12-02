@@ -30,6 +30,18 @@
   <p class="small" style="margin-bottom:0">三條規則：獨特武器拎到就永久保留；唔可以改裝（本身有抑制器可以拆落嚟）；傑森同露西亞共用。</p>
 </div>
 
+<div class="card">
+  <h3 style="margin-top:0">「非法行動」據點點搵</h3>
+  <p class="small" style="margin-bottom:6px">呢類據點唔會事先喺地圖標名。未發現嘅位置只會以一個黃色、無名嘅「搶劫機會」icon 出現，而且<strong>要行入佢周邊區域先會彈</strong>。</p>
+  <ol class="small" style="margin-top:0;margin-bottom:6px">
+    <li>開大地圖，唔係左下角細地圖。</li>
+    <li>揀搶劫分類（錢袋 icon），再揀「非法行動」filter。</li>
+    <li>黃色 icon 就係已發現嘅據點。行近無名 icon 就會揭示係邊個。</li>
+    <li>進度睇 Pause 選單，進度，幫派，會顯示每個幫派發現同完成咗幾多個。</li>
+  </ol>
+  <p class="small" style="margin-bottom:0">行到去都冇 icon，三個原因：一，你仲喺任務入面，任務目標會蓋住其他 icon；二，未入到觸發範圍，呢啲據點嘅判定範圍好細；三，去錯邊，例如華森灣安全屋喺該區北面、Grassrivers 交界，唔喺鎮中心。</p>
+</div>
+
 <div class="chips">
   <div class="chip on" data-f="all">全部 <span data-filtered-count></span></div>
   <div class="chip" data-f="第一章">第一章</div>
@@ -67,7 +79,7 @@
   <a href="vehicles.html"><span class="ic">▣</span>載具</a>
 </nav>
 
-<script src="data/weapons.js?v=9"></script>
+<script src="data/weapons.js?v=10"></script>
 <script>
 (function(){
   var list = window.WEAPONS.slice().sort(function(a,b){return "SABC".indexOf(a.pri)-"SABC".indexOf(b.pri);});
@@ -83,7 +95,7 @@
 })();
 </script>
 <script src="app.js?v=10"></script>
-<script src="data/weapons.js?v=9"></script>
+<script src="data/weapons.js?v=10"></script>
 <script src="data/vehicles.js?v=9"></script>
 <script src="data/missables.js?v=3"></script>
 <script src="data/places.js?v=2"></script>
