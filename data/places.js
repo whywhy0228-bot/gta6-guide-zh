@@ -29,7 +29,7 @@ window.PLACES = [
  rel:[{t:'凡妮莎粉紅 Growler',h:'missable.html?id=vanessa-growler'}]},
 
 {id:'y-hotel', name:'Y Hotel', en:'Y Hotel', zone:'罪惡市', type:'第四章住處',
- desc:'第四章住嘅酒店。搬入之前車道有幾架車可以拎走，過咗就冇。',
+ desc:'第四章住嘅酒店，喺 Vice Beach 島 Ocean Beach 海濱，房號 701。由灣濱公寓開車過去約 1.53 英里，正門有代客泊車，豪車就泊喺門口車道。搬入之前可以偷走呢批車，過咗就冇。酒店南面係 Atlantic Court 車庫（$50,000，Daily Driver 之後可買）。',
  rel:[{t:'Y Hotel 車道啲車',h:'missable.html?id=yhotel-cars'}]},
 
 {id:'three-rum-shop', name:'三醺酒行', en:'Three Sheets Liquor', zone:'蘭托礁島', type:'酒行',

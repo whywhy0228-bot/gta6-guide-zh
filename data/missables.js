@@ -650,15 +650,18 @@ window.MISSABLES=[
   "mission": "（第四章搬入前）",
   "missionId": null,
   "deadline": "第四章搬入之前",
-  "where": "Y Hotel 車道",
+  "where": "Y Hotel 正門車道（Vice Beach 島 Ocean Beach 海濱，由灣濱公寓開車約 1.53 英里）",
   "fix": "冇",
   "effect": "免費載具",
   "steps": [
-   "入第四章之前去 Y Hotel。",
-   "行去車道，睇下有咩車可以拎。",
-   "揸走或者存入車庫。"
+   "第四章搬入之前，開車去 Vice Beach 島 Ocean Beach 嘅 Y Hotel。由灣濱公寓出發，GPS 大約 1.53 英里。",
+   "泊去正門，車道同一帶停車位泊住豪車，部分係蘭迪願望清單上嘅車。",
+   "先用 WAiNK 掃描睇 Tracker：None 或標準追蹤器先好偷；高級追蹤器要蘭迪清單上嘅車才有用。",
+   "冇 Key Cloner 就破窗，會響警報，偷完即刻走。",
+   "有高級追蹤器又唔想衝速度，可以叫搭檔揸、你揸另一架帶路（見載具頁「可唔可以叫搭檔揸走架車」）。",
+   "揸去 Pay 'n' Spray 賣（標準追蹤器約 $4,000 一架），或者交俾蘭迪（清單車 $30,000 以上）。"
   ],
-  "note": ""
+  "note": "第四章入住之後，酒店門口會出現一部 Piccia Dragon Gate Furia，但嗰部係入住後才有，唔屬於呢批車道車，唔好特登等。"
  },
  {
   "id": "francisco-lmg",
