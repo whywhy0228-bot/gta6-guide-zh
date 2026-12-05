@@ -33,10 +33,10 @@
 </div>
 
 <div class="chips" id="pchips">
-  <div class="chip on" data-pp="all">全部 34</div>
-  <div class="chip" data-pp="1">必做 13</div>
-  <div class="chip" data-pp="2">推薦 15</div>
-  <div class="chip" data-pp="3">隨意 6</div>
+  <div class="chip on" data-pp="all">全部 <span id="cAll">34</span></div>
+  <div class="chip" data-pp="1">必做 <span id="c1">12</span></div>
+  <div class="chip" data-pp="2">推薦 <span id="c2">16</span></div>
+  <div class="chip" data-pp="3">隨意 <span id="c3">6</span></div>
 </div>
 
 <div class="card">
@@ -60,7 +60,7 @@
 <h2 id="ch1"><span class="bar"></span>第一章．「遊客陷阱」之前</h2>
 <div class="warn">
   <span class="t">⚠ 死線：「遊客陷阱」</span>
-  呢個任務一開，直接連跑入第二章，冇自由漫遊。傑森屋企、身上現金、屋企所有嘢即刻消失。<b>開始之前，下面 12 樣要全部搞掂。</b>
+  呢個任務一開，直接連跑入第二章，冇自由漫遊。傑森屋企、身上現金、屋企所有嘢即刻消失。<b>開始之前，下面 13 樣要全部搞掂。</b>
 </div>
 <div data-prog="ms1"></div>
 <article data-pri="1" class="miss">
@@ -227,14 +227,6 @@
   </div>
   <label class="mcheck"><input type="checkbox" data-k="ms2:g"> 我做咗</label>
 </article>
-<article data-pri="2" class="miss ok">
-  <div class="mhead"><span class="tag p2">推薦</span><span class="tag ok">安全（但要存檔）</span><h3><a href="missable.html?id=kyle-branch">凱爾（Red Hulk）支線 <span class="go">詳細 →</span></a></h3></div>
-  <div class="mgrid">
-    <div class="row2"><span class="k">幾時</span><span class="v">做「查看凱爾的情況」之前另存一檔</span></div>
-    <div class="row2"><span class="k">點解</span><span class="v">凱爾死或者飛機墜毀，有機會卡住後面兩個任務，影響「陌生人和怪咖」獎盃</span></div>
-  </div>
-  <label class="mcheck"><input type="checkbox" data-k="ms2:h"> 我存咗檔</label>
-</article>
 <article data-pri="3" class="miss">
   <div class="mhead"><span class="tag p3">隨意</span><span class="tag no">過咗就冇</span><h3><a href="missable.html?id=outfit-shopping">這樣好看嗎？（買衫） <span class="go">詳細 →</span></a></h3></div>
   <div class="mgrid">
@@ -326,6 +318,15 @@
   <label class="mcheck"><input type="checkbox" data-k="ms3:i"> 我拎咗</label>
 </article>
 
+<article data-pri="2" class="miss ok">
+  <div class="mhead"><span class="tag p2">推薦</span><span class="tag ok">安全（但要存檔）</span><h3><a href="missable.html?id=kyle-branch">凱爾（Red Hulk）支線 <span class="go">詳細 →</span></a></h3></div>
+  <div class="mgrid">
+    <div class="row2"><span class="k">幾時</span><span class="v">做「查看凱爾的情況」之前另存一檔</span></div>
+    <div class="row2"><span class="k">點解</span><span class="v">凱爾死或者飛機墜毀，有機會卡住後面兩個任務，影響「陌生人和怪咖」獎盃</span></div>
+  </div>
+  <label class="mcheck"><input type="checkbox" data-k="ms3:k"> 我存咗檔</label>
+</article>
+
 <h2 id="ch4"><span class="bar"></span>第四章．「日落」之前</h2>
 <div class="warn">
   <span class="t">⚠ 死線：「日落」</span>
@@ -366,6 +367,20 @@
   <label class="mcheck"><input type="checkbox" data-k="ms4:c"> 我做咗</label>
 </article>
 
+<article data-pri="1" class="miss">
+  <div class="mhead"><span class="tag p1">必做</span><span class="tag no">永久</span><h3><a href="missable.html?id=steroids">健身之路：類固醇 <span class="go">詳細 →</span></a></h3></div>
+  <div class="mgrid">
+    <div class="row2"><span class="k">後果</span><span class="v">Nate 問你食唔食，答應咗<b>露西亞體型永久改變</b></span></div>
+  </div>
+</article>
+
+<article data-pri="1" class="miss">
+  <div class="mhead"><span class="tag p1">必做</span><span class="tag no">永久</span><h3><a href="missable.html?id=felipe-monty">菲利佩同蒙蒂嘅生死 <span class="go">詳細 →</span></a></h3></div>
+  <div class="mgrid">
+    <div class="row2"><span class="k">後果</span><span class="v">影響之後對話同獎勵，決定咗冇得改</span></div>
+  </div>
+</article>
+
 <h2 id="ch5"><span class="bar"></span>第五章．「亞伯」之前</h2>
 <div class="warn">
   <span class="t">⚠ 死線：「亞伯」</span>
@@ -379,21 +394,9 @@
   </ul>
 </div>
 
-<h2><span class="bar"></span>兩個唔可逆嘅選擇</h2>
-<article data-pri="1" class="miss">
-  <div class="mhead"><span class="tag p1">必做</span><span class="tag no">永久</span><h3><a href="missable.html?id=steroids">健身之路：類固醇 <span class="go">詳細 →</span></a></h3></div>
-  <div class="mgrid">
-    <div class="row2"><span class="k">後果</span><span class="v">Nate 問你食唔食，答應咗<b>露西亞體型永久改變</b></span></div>
-  </div>
-</article>
-<article data-pri="1" class="miss">
-  <div class="mhead"><span class="tag p1">必做</span><span class="tag no">永久</span><h3><a href="missable.html?id=felipe-monty">菲利佩同蒙蒂嘅生死 <span class="go">詳細 →</span></a></h3></div>
-  <div class="mgrid">
-    <div class="row2"><span class="k">後果</span><span class="v">影響之後對話同獎勵，決定咗冇得改</span></div>
-  </div>
-</article>
+<p class="small">兩個唔可逆嘅選擇（類固醇、菲利佩生死）其實喺第四章任務當下決定，已經列喺上一節。</p>
 
-<footer>易漏清單．資料更新 2026-12-02<br>攻略站有分歧嘅地方，本頁直接寫明兩種講法。</footer>
+<footer>易漏清單．資料更新 2026-12-05<br>攻略站有分歧嘅地方，本頁直接寫明兩種講法。</footer>
 </div>
 
 <nav class="bot">
@@ -425,5 +428,14 @@ document.querySelectorAll('#pchips .chip').forEach(function(c){
 <script src="data/places.js?v=4"></script>
 <script src="data/people.js?v=3"></script>
 <script src="autolink.js?v=1"></script>
+<script>
+(function(){
+  var arts=document.querySelectorAll('article.miss');
+  var c={all:arts.length,1:0,2:0,3:0};
+  arts.forEach(function(a){ if(c[a.dataset.pri]!==undefined) c[a.dataset.pri]++; });
+  var map={cAll:c.all,c1:c[1],c2:c[2],c3:c[3]};
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id); if(el) el.textContent=map[id];});
+})();
+</script>
 </body>
 </html>
